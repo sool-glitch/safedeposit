@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>SafeDeposit | موثّق استلام الشقق</title>
+  <style>
+    :root { --p:#0f766e; --pd:#115e59; --bg:#f1f5f9; --txt:#0f172a; --mut:#64748b; --bd:#e2e8f0; --err:#dc2626; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; padding-bottom:90px; }
+    header { background:linear-gradient(135deg,var(--p),#0d9488); color:#fff; padding:16px; position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+    .hin { max-width:720px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    header h1 { font-size:1.15rem; font-weight:800; }
+    header p { font-size:.76rem; opacity:.92; }
+    .lbtn { background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.45); padding:6px 12px; border-radius:999px; font-size:.84rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    main { max-width:720px; margin:14px auto; padding:0 12px; }
+    .pill { background:#ccfbf1; color:var(--pd); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; font-size:.82rem; font-weight:600; text-align:center; margin-bottom:14px; }
+    .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+    .ctitle { font-size:1rem; font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; color:var(--pd); }
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:520px){ .g2 { grid-template-columns:1fr; } }
+    .fld { margin-bottom:10px; }
+    .fld label { display:block; font-size:.84rem; font-weight:700; margin-bottom:4px; color:#334155; }
+    input[type="text"],select,textarea { width:100%; font-size:16px; padding:10px 12px; border:1.5px solid var(--bd); border-radius:10px; background:#f8fafc; color:var(--txt); font-family:inherit; }
+    input:focus,select:focus,textarea:focus { outline:none; border-color:var(--p); background:#fff; }
+    textarea { min-height:74px; resize:vertical; }
+    .pbox { display:flex; align-items:center; justify-content:center; border:2px dashed #94a3b8; border-radius:12px; padding:18px 12px; background:#f8fafc; cursor:pointer; text-align:center; color:#334155; font-weight:700; font-size:.92rem; }
+    #photoInput { display:none; }
+    #prevWrap { display:none; margin-top:10px; text-align:center; }
+    #prevImg { max-width:100%; max-height:220px; border-radius:10px; border:1px solid var(--bd); }
+    .rmbtn { margin-top:6px; background:#fee2e2; color:var(--err); border:none; padding:5px 12px; border-radius:8px; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .btn { width:100%; border:none; border-radius:12px; padding:13px 16px; font-size:1rem; font-weight:800; cursor:pointer; font-family:inherit; }
+    .btn-p { background:var(--p); color:#fff; }
+    .btn-s { background:#e2e8f0; color:#334155; border:none; border-radius:8px; padding:6px 12px; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .badge { background:var(--p); color:#fff; font-size:.8rem; padding:2px 10px; border-radius:999px; }
+    .empty { text-align:center; color:var(--mut); padding:24px 10px; font-size:.92rem; }
+    .item { border:1px solid var(--bd); border-radius:12px; padding:12px; margin-bottom:12px; background:#fff; break-inside:avoid; page-break-inside:avoid; }
+    .itop { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+    .iroom { font-weight:800; font-size:.95rem; }
+    .tag { font-size:.76rem; font-weight:800; padding:3px 10px; border-radius:999px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .tag-ok { background:#dcfce7; color:#166534; }
+    .tag-scratch { background:#fef9c3; color:#854d0e; }
+    .tag-dirty { background:#ffedd5; color:#9a3412; }
+    .tag-damaged { background:#fee2e2; color:#991b1b; }
+    .tag-missing { background:#f3e8ff; color:#6b21a8; }
+    .iimg { width:100%; max-height:280px; object-fit:contain; background:#f8fafc; border-radius:8px; border:1px solid var(--bd); margin-bottom:8px; }
+    .inote { font-size:.92rem; color:#1e293b; white-space:pre-wrap; margin-bottom:6px; }
+    .ifoot { display:flex; justify-content:space-between; align-items:center; font-size:.76rem; color:var(--mut); border-top:1px solid #f1f5f9; padding-top:6px; }
+    .del { background:none; border:none; color:var(--err); font-weight:700; font-size:.8rem; cursor:pointer; }
+    .sigw { border:1.5px solid #cbd5e1; border-radius:10px; background:#fff; overflow:hidden; }
+    #sigCanvas { width:100%; height:150px; display:block; touch-action:none; cursor:crosshair; }
+    .hint { font-size:.78rem; color:var(--mut); margin-top:5px; }
+    .bbar { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,.96); border-top:1px solid var(--bd); padding:10px 14px; z-index:20; }
+    .bbar > div { max-width:720px; margin:auto; }
+    .btn-pdf { background:#0f172a; color:#fff; }
+    #toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:9px 18px; border-radius:999px; font-size:.85rem; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s; z-index:30; }
+    #toast.show { opacity:1; }
+    .print-only { display:none; }
+    @media print {
+      body { background:#fff; padding:0; }
+      .no-print { display:none !important; }
+      .print-only { display:block !important; }
+      main { max-width:100%; margin:0; padding:0; }
+      .card { border:none; box-shadow:none; padding:0; }
+      .phdr { border-bottom:3px solid var(--p); padding-bottom:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-start; }
+      .phdr h1 { color:var(--p); font-size:1.35rem; }
+      .pmeta { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:16px; font-size:.88rem; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .psig { margin-top:18px; border-top:1px solid #cbd5e1; padding-top:12px; break-inside:avoid; }
+      .psig img { max-height:90px; border:1px solid var(--bd); border-radius:6px; margin-top:6px; }
+      .pdisc { margin-top:14px; font-size:.72rem; color:var(--mut); text-align:center; border-top:1px dashed #cbd5e1; padding-top:8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <div class="hin">
+      <div>
+        <h1>🛡️ SafeDeposit</h1>
+        <p data-i18n="subtitle"></p>
+      </div>
+      <button class="lbtn" id="langToggle" onclick="toggleLang()"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="print-only">
+      <div class="phdr">
+        <div>
+          <h1 data-i18n="pdfTitle"></h1>
+          <div style="font-size:.82rem;color:#475569;">SafeDeposit Move-In Inspection Report</div>
+        </div>
+        <div style="text-align:end;font-size:.8rem;color:#475569;">
+          <div><strong data-i18n="rid"></strong> <span id="pRid"></span></div>
+          <div><strong data-i18n="pdate"></strong> <span id="pDate"></span></div>
+        </div>
+      </div>
+      <div class="pmeta" id="pMeta"></div>
+    </section>
+
+    <div class="pill no-print" data-i18n="privacy"></div>
+
+    <section class="card no-print">
+      <div class="ctitle"><span data-i18n="s1"></span></div>
+      <div class="fld">
+        <label data-i18n="lAddr"></label>
+        <input type="text" id="inpAddr" data-ph="pAddr" />
+      </div>
+      <div class="g2">
+        <div class="fld">
+          <label data-i18n="lTen"></label>
+          <input type="text" id="inpTen" data-ph="pTen" />
+        </div>
+        <div class="fld">
+          <label data-i18n="lLand"></label>
+          <input type="text" id="inpLand" data-ph="pLand" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <div class="ctitle"><span data-i18n="s2"></span></div>
+      <div class="g2">
+        <div class="fld"><label data-i18n="lRoom"></label><select id="selRoom"></select></div>
+        <div class="fld"><label data-i18n="lCond"></label><select id="selCond"></select></div>
+      </div>
+      <div class="fld">
+        <label data-i18n="lPhoto"></label>
+        <label for="photoInput" class="pbox" id="pLbl"></label>
+        <input type="file" id="photoInput" accept="image/*" />
+        <div id="prevWrap">
+          <img id="prevImg" alt="Preview" /><br />
+          <button type="button" class="rmbtn" onclick="clearPhoto()" data-i18n="rmPhoto"></button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-i18n="lNote"></label>
+        <textarea id="inpNote" data-ph="pNote"></textarea>
+      </div>
+      <button type="button" class="btn btn-p" onclick="addItem()" data-i18n="bAdd"></button>
+    </section>
+
+    <section class="card">
+      <div class="ctitle">
+        <span data-i18n="s3"></span>
+        <span class="badge" id="cnt">0</span>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section class="card no-print">
+      <div class="ctitle">
+        <span data-i18n="s4"></span>
+        <button type="button" class="btn-s" onclick="clearSig()" data-i18n="bClr"></button>
+      </div>
+      <div class="sigw"><canvas id="sigCanvas" width="660" height="180"></canvas></div>
+      <div class="hint" data-i18n="sHint"></div>
+    </section>
+
+    <section class="print-only psig">
+      <div id="pSigW" style="display:none;">
+        <strong data-i18n="s4"></strong><br />
+        <img id="pSigI" alt="Signature" />
+      </div>
+      <div class="pdisc" data-i18n="disc"></div>
+    </section>
+  </main>
+
+  <div class="bbar no-print">
+    <div><button type="button" class="btn btn-pdf" onclick="makePDF()" data-i18n="bPdf"></button></div>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    let lang = 'ar', items = [], photoData = null;
+    const rid = 'SD-' + Math.floor(100000 + Math.random() * 900000);
+
+    const dict = {
+      ar: {
+        lBtn:'English 🌐', subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين', pdfTitle:'تقرير توثيق استلام عقار',
+        rid:'رقم التقرير:', pdate:'التاريخ:', privacy:'🔒 خصوصية 100%: صورك تبقى داخل هاتفك ولا تُرفع لأي خادم.',
+        s1:'1. بيانات الشقة والأطراف', lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...',
+        lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
+        s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة',
+        lPhoto:'صورة التوثيق (كاميرا أو معرض)', pTap:'📷 اضغط لالتقاط صورة أو اختيارها',
+        pProc:'⏳ جاري ضغط الصورة...', pOk:'✅ تم إرفاق الصورة (اضغط للتغيير)', rmPhoto:'حذف الصورة',
+        lNote:'وصف العيب أو الملاحظة', pNote:'مثال: خدش في باب المطبخ قبل الاستلام...',
+        bAdd:'➕ إضافة إلى التقرير', s3:'3. العناصر الموثّقة', empty:'لم تضف أي ملاحظات بعد. ابدأ بأول غرفة!',
+        s4:'4. توقيع المستأجر', bClr:'مسح', sHint:'وقّع بإصبعك داخل المربع أعلاه',
+        bPdf:'📄 حفظ / طباعة التقرير (PDF)', del:'حذف 🗑️', cDel:'هل تريد حذف هذا العنصر؟',
+        needIn:'يرجى إضافة صورة أو كتابة ملاحظة أولاً.', needIt:'أضف عنصراً واحداً على الأقل أولاً.',
+        toast:'✅ تمت الإضافة للتقرير', none:'غير محدد', tot:'الإجمالي', iss:'عيوب/ملاحظات',
+        disc:'تم إنشاء هذا التقرير محلياً عبر SafeDeposit لتوثيق حالة العقار عند الاستلام.',
+        rooms:{ living:'🛋️ الصالة', kitchen:'🍳 المطبخ', bedroom:'🛏️ غرفة النوم', bathroom:'🚿 الحمّام', entrance:'🚪 المدخل', balcony:'🌇 الشرفة', appliances:'🔌 الأجهزة والمكيفات', meters:'⚡ العدادات', other:'📌 أخرى' },
+        conds:{ scratch:'خدش بسيط', damaged:'تالف / مكسور', dirty:'متسخ / بقعة', missing:'مفقود', ok:'سليم' }
+      },
+      en: {
+        lBtn:'العربية 🌐', subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
+        rid:'Report ID:', pdate:'Date:', privacy:'🔒 100% Private: Photos stay on your device & are never uploaded.',
+        s1:'1. Property & Parties', lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...',
+        lTen:'Tenant Name', pTen:'Your full name', lLand:'Landlord (Optional)', pLand:'Landlord name',
+        s2:'2. Add Photo or Note', lRoom:'Room / Area', lCond:'Condition',
+        lPhoto:'Evidence Photo (Camera or Gallery)', pTap:'📷 Tap to take or upload a photo',
+        pProc:'⏳ Compressing photo...', pOk:'✅ Photo attached (tap to change)', rmPhoto:'Remove Photo',
+        lNote:'Description / Notes', pNote:'e.g., Scratch on kitchen cabinet door before move-in...',
+        bAdd:'➕ Add to Report', s3:'3. Documented Items', empty:'No items yet. Start inspecting your first room!',
+        s4:'4. Tenant Signature', bClr:'Clear', sHint:'Sign with your finger inside the box above',
+        bPdf:'📄 Save / Print PDF Report', del:'Delete 🗑️', cDel:'Delete this item?',
+        needIn:'Please add a photo or note first.', needIt:'Please add at least one item first.',
+        toast:'✅ Added to report', none:'Not specified', tot:'Total', iss:'Issues',
+        disc:'Generated locally using SafeDeposit to document property condition upon move-in.',
+        rooms:{ living:'🛋️ Living Room', kitchen:'🍳 Kitchen', bedroom:'🛏️ Bedroom', bathroom:'🚿 Bathroom', entrance:'🚪 Entrance', balcony:'🌇 Balcony', appliances:'🔌 Appliances & AC', meters:'⚡ Utility Meters', other:'📌 Other' },
+        conds:{ scratch:'Minor Scratch', damaged:'Damaged / Broken', dirty:'Dirty / Stain', missing:'Missing Item', ok:'Good Condition' }
+      }
+    };
+
+    const t = k => dict[lang][k];
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const now = () => { const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+    function toast(m) {
+      const el = document.getElementById('toast');
+      el.textContent = m; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = t('lBtn');
+      document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+      document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
+      document.getElementById('pLbl').textContent = photoData ? t('pOk') : t('pTap');
+
+      const sr = document.getElementById('selRoom'), sc = document.getElementById('selCond');
+      const vr = sr.value || 'living', vc = sc.value || 'scratch';
+      sr.innerHTML = Object.entries(t('rooms')).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+      sc.innerHTML = Object.entries(t('conds')).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+      sr.value = vr; sc.value = vc;
+      render();
+    }
+
+    function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); }
+
+    document.getElementById('photoInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      document.getElementById('pLbl').textContent = t('pProc');
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1000 / img.width, 1000 / img.height, 1);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          photoData = c.toDataURL('image/jpeg', 0.72);
+          document.getElementById('prevImg').src = photoData;
+          document.getElementById('prevWrap').style.display = 'block';
+          document.getElementById('pLbl').textContent = t('pOk');
+        };
+        img.onerror = clearPhoto;
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+
+    function clearPhoto() {
+      photoData = null;
+      document.getElementById('photoInput').value = '';
+      document.getElementById('prevWrap').style.display = 'none';
+      document.getElementById('pLbl').textContent = t('pTap');
+    }
+
+    function addItem() {
+      const note = document.getElementById('inpNote').value.trim();
+      if (!photoData && !note) return alert(t('needIn'));
+      items.push({
+        id: Date.now() + Math.floor(Math.random() * 999),
+        room: document.getElementById('selRoom').value,
+        cond: document.getElementById('selCond').value,
+        note, photo: photoData, time: now()
+      });
+      document.getElementById('inpNote').value = '';
+      clearPhoto(); render(); toast(t('toast'));
+    }
+
+    function delItem(id) {
+      if (!confirm(t('cDel'))) return;
+      items = items.filter(x => x.id !== id); render();
+    }
+
+    function render() {
+      document.getElementById('cnt').textContent = items.length;
+      const el = document.getElementById('list');
+      if (!items.length) { el.innerHTML = `<div class="empty">${esc(t('empty'))}</div>`; return; }
+      el.innerHTML = items.map((x,i) => `
+        <div class="item">
+          <div class="itop">
+            <span class="iroom">#${i+1} ${esc(t('rooms')[x.room])}</span>
+            <span class="tag tag-${x.cond}">${esc(t('conds')[x.cond])}</span>
+          </div>
+          ${x.photo ? `<img class="iimg" src="${x.photo}" alt="Photo" />` : ''}
+          ${x.note ? `<div class="inote">${esc(x.note)}</div>` : ''}
+          <div class="ifoot">
+            <span>🕒 ${esc(x.time)}</span>
+            <button type="button" class="del no-print" onclick="delItem(${x.id})">${esc(t('del'))}</button>
+          </div>
+        </div>`).join('');
+    }
+
+    const cv = document.getElementById('sigCanvas'), cx = cv.getContext('2d');
+    cx.lineWidth = 3; cx.lineCap = 'round'; cx.strokeStyle = '#0f172a';
+    let draw = false, hasSig = false;
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) }; };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); draw=true; hasSig=true; cv.setPointerCapture(e.pointerId); const p=pos(e); cx.beginPath(); cx.moveTo(p.x,p.y); });
+    cv.addEventListener('pointermove', e => { if(!draw) return; e.preventDefault(); const p=pos(e); cx.lineTo(p.x,p.y); cx.stroke(); });
+    cv.addEventListener('pointerup', () => draw = false);
+    cv.addEventListener('pointercancel', () => draw = false);
+    function clearSig() { cx.clearRect(0,0,cv.width,cv.height); hasSig = false; }
+
+    function makePDF() {
+      if (!items.length) return alert(t('needIt'));
+      const addr = document.getElementById('inpAddr').value.trim() || t('none');
+      const ten = document.getElementById('inpTen').value.trim() || t('none');
+      const land = document.getElementById('inpLand').value.trim() || t('none');
+      const iss = items.filter(x => x.cond !== 'ok').length;
+      document.getElementById('pRid').textContent = rid;
+      document.getElementById('pDate').textContent = now();
+      document.getElementById('pMeta').innerHTML = `
+        <div><strong>${esc(t('lAddr'))}:</strong> ${esc(addr)}</div>
+        <div><strong>${esc(t('lTen'))}:</strong> ${esc(ten)}</div>
+        <div><strong>${esc(t('lLand'))}:</strong> ${esc(land)}</div>
+        <div><strong>${esc(t('tot'))}:</strong> ${items.length} | <strong>${esc(t('iss'))}:</strong> ${iss}</div>`;
+      const sw = document.getElementById('pSigW');
+      if (hasSig) { document.getElementById('pSigI').src = cv.toDataURL('image/png'); sw.style.display = 'block'; }
+      else { sw.style.display = 'none'; }
+      window.print();
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
