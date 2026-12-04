@@ -20,13 +20,16 @@
     .ctitle { font-size:1rem; font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; color:var(--pd); }
     .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     @media (max-width:520px){ .g2 { grid-template-columns:1fr; } }
+    .photo-buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .fld { margin-bottom:10px; }
     .fld label { display:block; font-size:.84rem; font-weight:700; margin-bottom:4px; color:#334155; }
     input[type="text"],select,textarea { width:100%; font-size:16px; padding:10px 12px; border:1.5px solid var(--bd); border-radius:10px; background:#f8fafc; color:var(--txt); font-family:inherit; }
     input:focus,select:focus,textarea:focus { outline:none; border-color:var(--p); background:#fff; }
     textarea { min-height:74px; resize:vertical; }
-    .pbox { display:flex; align-items:center; justify-content:center; border:2px dashed #94a3b8; border-radius:12px; padding:18px 12px; background:#f8fafc; cursor:pointer; text-align:center; color:#334155; font-weight:700; font-size:.92rem; }
-    #photoInput { display:none; }
+    .pbox { display:flex; align-items:center; justify-content:center; text-align:center; padding:15px 10px; border:2px dashed #94a3b8; border-radius:12px; background:#f8fafc; color:#334155; font-weight:700; font-size:.92rem; cursor:pointer; }
+    .cam { border-color:#0f766e; background:#ecfdf5; color:#115e59; }
+    .gal { border-color:#64748b; }
+    #camInput,#galInput { display:none; }
     #prevWrap { display:none; margin-top:10px; text-align:center; }
     #prevImg { max-width:100%; max-height:220px; border-radius:10px; border:1px solid var(--bd); }
     .rmbtn { margin-top:6px; background:#fee2e2; color:var(--err); border:none; padding:5px 12px; border-radius:8px; font-size:.8rem; font-weight:700; cursor:pointer; }
@@ -124,15 +127,21 @@
         <div class="fld"><label data-i18n="lRoom"></label><select id="selRoom"></select></div>
         <div class="fld"><label data-i18n="lCond"></label><select id="selCond"></select></div>
       </div>
+
       <div class="fld">
         <label data-i18n="lPhoto"></label>
-        <label for="photoInput" class="pbox" id="pLbl"></label>
-        <input type="file" id="photoInput" accept="image/*" />
+        <div class="photo-buttons">
+          <label class="pbox cam" for="camInput" data-i18n="camTap"></label>
+          <label class="pbox gal" for="galInput" data-i18n="galTap"></label>
+        </div>
+        <input type="file" id="camInput" accept="image/*" capture="environment" />
+        <input type="file" id="galInput" accept="image/*" />
         <div id="prevWrap">
           <img id="prevImg" alt="Preview" /><br />
           <button type="button" class="rmbtn" onclick="clearPhoto()" data-i18n="rmPhoto"></button>
         </div>
       </div>
+
       <div class="fld">
         <label data-i18n="lNote"></label>
         <textarea id="inpNote" data-ph="pNote"></textarea>
@@ -182,9 +191,8 @@
         s1:'1. بيانات الشقة والأطراف', lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...',
         lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
         s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة',
-        lPhoto:'صورة التوثيق (كاميرا أو معرض)', pTap:'📷 اضغط لالتقاط صورة أو اختيارها',
-        pProc:'⏳ جاري ضغط الصورة...', pOk:'✅ تم إرفاق الصورة (اضغط للتغيير)', rmPhoto:'حذف الصورة',
-        lNote:'وصف العيب أو الملاحظة', pNote:'مثال: خدش في باب المطبخ قبل الاستلام...',
+        lPhoto:'صورة التوثيق', camTap:'📷 التقاط بالكاميرا', galTap:'🖼️ اختيار من المعرض',
+        rmPhoto:'حذف الصورة', lNote:'وصف العيب أو الملاحظة', pNote:'مثال: خدش في باب المطبخ قبل الاستلام...',
         bAdd:'➕ إضافة إلى التقرير', s3:'3. العناصر الموثّقة', empty:'لم تضف أي ملاحظات بعد. ابدأ بأول غرفة!',
         s4:'4. توقيع المستأجر', bClr:'مسح', sHint:'وقّع بإصبعك داخل المربع أعلاه',
         bPdf:'📄 حفظ / طباعة التقرير (PDF)', del:'حذف 🗑️', cDel:'هل تريد حذف هذا العنصر؟',
@@ -200,9 +208,8 @@
         s1:'1. Property & Parties', lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...',
         lTen:'Tenant Name', pTen:'Your full name', lLand:'Landlord (Optional)', pLand:'Landlord name',
         s2:'2. Add Photo or Note', lRoom:'Room / Area', lCond:'Condition',
-        lPhoto:'Evidence Photo (Camera or Gallery)', pTap:'📷 Tap to take or upload a photo',
-        pProc:'⏳ Compressing photo...', pOk:'✅ Photo attached (tap to change)', rmPhoto:'Remove Photo',
-        lNote:'Description / Notes', pNote:'e.g., Scratch on kitchen cabinet door before move-in...',
+        lPhoto:'Evidence Photo', camTap:'📷 Take Photo', galTap:'🖼️ Upload from Gallery',
+        rmPhoto:'Remove Photo', lNote:'Description / Notes', pNote:'e.g., Scratch on kitchen cabinet door before move-in...',
         bAdd:'➕ Add to Report', s3:'3. Documented Items', empty:'No items yet. Start inspecting your first room!',
         s4:'4. Tenant Signature', bClr:'Clear', sHint:'Sign with your finger inside the box above',
         bPdf:'📄 Save / Print PDF Report', del:'Delete 🗑️', cDel:'Delete this item?',
@@ -230,8 +237,6 @@
       document.getElementById('langToggle').textContent = t('lBtn');
       document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
       document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
-      document.getElementById('pLbl').textContent = photoData ? t('pOk') : t('pTap');
-
       const sr = document.getElementById('selRoom'), sc = document.getElementById('selCond');
       const vr = sr.value || 'living', vc = sc.value || 'scratch';
       sr.innerHTML = Object.entries(t('rooms')).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
@@ -242,9 +247,8 @@
 
     function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); }
 
-    document.getElementById('photoInput').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      document.getElementById('pLbl').textContent = t('pProc');
+    function receivePhoto(file) {
+      if (!file) return;
       const r = new FileReader();
       r.onload = ev => {
         const img = new Image();
@@ -256,19 +260,20 @@
           photoData = c.toDataURL('image/jpeg', 0.72);
           document.getElementById('prevImg').src = photoData;
           document.getElementById('prevWrap').style.display = 'block';
-          document.getElementById('pLbl').textContent = t('pOk');
         };
-        img.onerror = clearPhoto;
         img.src = ev.target.result;
       };
-      r.readAsDataURL(f);
-    });
+      r.readAsDataURL(file);
+    }
+
+    document.getElementById('camInput').addEventListener('change', e => receivePhoto(e.target.files[0]));
+    document.getElementById('galInput').addEventListener('change', e => receivePhoto(e.target.files[0]));
 
     function clearPhoto() {
       photoData = null;
-      document.getElementById('photoInput').value = '';
+      document.getElementById('camInput').value = '';
+      document.getElementById('galInput').value = '';
       document.getElementById('prevWrap').style.display = 'none';
-      document.getElementById('pLbl').textContent = t('pTap');
     }
 
     function addItem() {
