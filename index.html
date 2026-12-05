@@ -198,29 +198,29 @@
     </section>
 
     <section class="about-box no-print">
-      <div><strong>🛡️ SafeDeposit</strong> — توثيق بسيط لحالة العقار عند الاستلام والتسليم.<br><span lang="en">Move-in/out property documentation.</span></div>
+      <div><strong>🛡️ SafeDeposit</strong> — <span data-i18n="aboutIntro"></span></div>
       <div style="margin-top:6px;">
-        <a href="#" onclick="openAbout(); return false;">عن التطبيق والخصوصية / About &amp; Privacy</a>
+        <a href="#" onclick="openAbout(); return false;" data-i18n="aboutLink"></a>
         ·
-        <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener">ملاحظات / Feedback</a>
+        <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener" data-i18n="feedbackLink"></a>
       </div>
     </section>
   </main>
 
   <div class="about-modal" id="aboutModal" role="dialog" aria-modal="true" aria-label="About SafeDeposit">
     <div class="about-card">
-      <h2>عن SafeDeposit / About SafeDeposit</h2>
-      <p><strong>ما هو؟ / What is it?</strong><br>أداة ويب لتوثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.<br><span lang="en">A web tool to document property condition with photos, notes and signature, then export a PDF report.</span></p>
-      <p><strong>الخصوصية / Privacy</strong></p>
+      <h2 data-i18n="aboutTitle"></h2>
+      <p><strong data-i18n="aboutWhatLabel"></strong><br><span data-i18n="aboutWhat"></span></p>
+      <p><strong data-i18n="aboutPrivacyLabel"></strong></p>
       <ul>
-        <li>الصور والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.<br><span lang="en">Photos and data are stored and processed on your device in this version.</span></li>
-        <li>لا نستخدم خادمًا لحفظ صورك أو تقريرك.<br><span lang="en">No server is used to store your photos or report.</span></li>
-        <li>يمكنك تنزيل نسخة احتياطية JSON واسترجاعها لاحقًا. لا تشارك ملف النسخة الاحتياطية.<br><span lang="en">You can download a JSON backup. Do not share the backup file.</span></li>
+        <li data-i18n="aboutPrivacy1"></li>
+        <li data-i18n="aboutPrivacy2"></li>
+        <li data-i18n="aboutPrivacy3"></li>
       </ul>
-      <p><strong>تنبيه مهم / Important notice</strong></p>
-      <p>هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.<br><span lang="en">This is a documentation aid only, not legal advice or certified inspection. Report value depends on user input.</span></p>
-      <p><strong>الإصدار / Version</strong><br>SafeDeposit v1.4</p>
-      <button class="btn btn-p close-about" onclick="closeAbout()">إغلاق / Close</button>
+      <p><strong data-i18n="aboutNoticeLabel"></strong></p>
+      <p data-i18n="aboutNotice"></p>
+      <p><strong data-i18n="aboutVersionLabel"></strong><br>SafeDeposit v1.5</p>
+      <button class="btn btn-p close-about" onclick="closeAbout()" data-i18n="closeBtn"></button>
     </div>
   </div>
 
@@ -250,7 +250,21 @@
         needIn:'يرجى إضافة صورة أو كتابة ملاحظة أولاً.', needIt:'أضف عنصراً واحداً على الأقل أولاً.', toast:'✅ تمت الإضافة للتقرير', none:'غير محدد', tot:'الإجمالي', iss:'عيوب/ملاحظات',
         disc:'تم إنشاء هذا التقرير محلياً عبر SafeDeposit لتوثيق حالة العقار عند الاستلام.',
         rooms:{ living:'🛋️ الصالة', kitchen:'🍳 المطبخ', bedroom:'🛏️ غرفة النوم', bathroom:'🚿 الحمّام', entrance:'🚪 المدخل', balcony:'🌇 الشرفة', appliances:'🔌 الأجهزة والمكيفات', meters:'⚡ العدادات', other:'📌 أخرى' },
-        conds:{ scratch:'خدش بسيط', damaged:'تالف / مكسور', dirty:'متسخ / بقعة', missing:'مفقود', ok:'سليم' }
+        conds:{ scratch:'خدش بسيط', damaged:'تالف / مكسور', dirty:'متسخ / بقعة', missing:'مفقود', ok:'سليم' },
+        aboutIntro:'توثيق بسيط لحالة العقار عند الاستلام والتسليم.',
+        aboutLink:'عن التطبيق والخصوصية',
+        feedbackLink:'ملاحظات / مشكلة',
+        aboutTitle:'عن SafeDeposit',
+        aboutWhatLabel:'ما هو؟',
+        aboutWhat:'أداة ويب تساعد المستأجر على توثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.',
+        aboutPrivacyLabel:'الخصوصية',
+        aboutPrivacy1:'الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.',
+        aboutPrivacy2:'لا نستخدم خادمًا لحفظ صورك أو تقريرك.',
+        aboutPrivacy3:'يمكنك تنزيل نسخة احتياطية JSON واسترجاعها لاحقًا. لا تشارك ملف النسخة الاحتياطية.',
+        aboutNoticeLabel:'تنبيه مهم',
+        aboutNotice:'هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.',
+        aboutVersionLabel:'الإصدار',
+        closeBtn:'إغلاق'
       },
       en: {
         subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
@@ -267,7 +281,21 @@
         needIn:'Please add a photo or note first.', needIt:'Please add at least one item first.', toast:'✅ Added to report', none:'Not specified', tot:'Total', iss:'Issues',
         disc:'Generated locally using SafeDeposit to document property condition upon move-in.',
         rooms:{ living:'🛋️ Living Room', kitchen:'🍳 Kitchen', bedroom:'🛏️ Bedroom', bathroom:'🚿 Bathroom', entrance:'🚪 Entrance', balcony:'🌇 Balcony', appliances:'🔌 Appliances & AC', meters:'⚡ Utility Meters', other:'📌 Other' },
-        conds:{ scratch:'Minor Scratch', damaged:'Damaged / Broken', dirty:'Dirty / Stain', missing:'Missing Item', ok:'Good Condition' }
+        conds:{ scratch:'Minor Scratch', damaged:'Damaged / Broken', dirty:'Dirty / Stain', missing:'Missing Item', ok:'Good Condition' },
+        aboutIntro:'Simple move-in/out property documentation.',
+        aboutLink:'About this app & Privacy',
+        feedbackLink:'Send feedback / Report issue',
+        aboutTitle:'About SafeDeposit',
+        aboutWhatLabel:'What is it?',
+        aboutWhat:'A web tool that helps tenants document property condition before move-in or after move-out using photos, notes and signature, then export a PDF report.',
+        aboutPrivacyLabel:'Privacy',
+        aboutPrivacy1:'Photos, signature and data are stored and processed on your device in this version.',
+        aboutPrivacy2:'No server is used to store your photos or report.',
+        aboutPrivacy3:'You can download a JSON backup and restore it later. Do not share the backup file.',
+        aboutNoticeLabel:'Important notice',
+        aboutNotice:'This tool is a documentation aid only, not legal advice or a certified inspection report. Report value depends on what the user enters.',
+        aboutVersionLabel:'Version',
+        closeBtn:'Close'
       },
       fr: {
         subtitle:'État des lieux d’entrée pour protéger votre dépôt de garantie', pdfTitle:'Rapport d’état des lieux d’entrée',
@@ -284,7 +312,21 @@
         needIn:'Veuillez d’abord ajouter une photo ou une note.', needIt:'Ajoutez au moins un élément d’abord.', toast:'✅ Ajouté au rapport', none:'Non précisé', tot:'Total', iss:'Défauts',
         disc:'Généré localement avec SafeDeposit pour documenter l’état du logement à l’entrée.',
         rooms:{ living:'🛋️ Salon / séjour', kitchen:'🍳 Cuisine', bedroom:'🛏️ Chambre', bathroom:'🚿 Salle de bain', entrance:'🚪 Entrée / couloir', balcony:'🌇 Balcon / terrasse', appliances:'🔌 Électroménager & clim.', meters:'⚡ Compteurs', other:'📌 Autre' },
-        conds:{ scratch:'Rayure légère', damaged:'Endommagé / cassé', dirty:'Sale / tache', missing:'Manquant', ok:'Bon état' }
+        conds:{ scratch:'Rayure légère', damaged:'Endommagé / cassé', dirty:'Sale / tache', missing:'Manquant', ok:'Bon état' },
+        aboutIntro:'Documentation simple de l’état du logement à l’entrée et à la sortie.',
+        aboutLink:'À propos & Confidentialité',
+        feedbackLink:'Envoyer un commentaire / Signaler un problème',
+        aboutTitle:'À propos de SafeDeposit',
+        aboutWhatLabel:'Qu’est-ce que c’est ?',
+        aboutWhat:'Un outil web qui aide le locataire à documenter l’état du logement avant l’entrée ou après la sortie via des photos, des notes et une signature, puis à exporter un rapport PDF.',
+        aboutPrivacyLabel:'Confidentialité',
+        aboutPrivacy1:'Les photos, la signature et les données sont stockées et traitées sur votre appareil dans cette version.',
+        aboutPrivacy2:'Aucun serveur n’est utilisé pour conserver vos photos ou votre rapport.',
+        aboutPrivacy3:'Vous pouvez télécharger une sauvegarde JSON et la restaurer plus tard. Ne partagez pas le fichier de sauvegarde.',
+        aboutNoticeLabel:'Avertissement important',
+        aboutNotice:'Cet outil est uniquement une aide à la documentation. Il ne constitue pas un avis juridique ni un rapport d’inspection certifié. La valeur du rapport dépend de ce que l’utilisateur saisit.',
+        aboutVersionLabel:'Version',
+        closeBtn:'Fermer'
       },
       es: {
         subtitle:'Inspección de entrada para proteger tu depósito', pdfTitle:'Informe de inspección de entrada',
@@ -301,7 +343,21 @@
         needIn:'Añade primero una foto o una nota.', needIt:'Añade al menos un elemento primero.', toast:'✅ Añadido al informe', none:'No especificado', tot:'Total', iss:'Defectos',
         disc:'Generado localmente con SafeDeposit para documentar el estado del inmueble en la mudanza.',
         rooms:{ living:'🛋️ Salón / sala de estar', kitchen:'🍳 Cocina', bedroom:'🛏️ Dormitorio', bathroom:'🚿 Baño', entrance:'🚪 Entrada / pasillo', balcony:'🌇 Balcón / terraza', appliances:'🔌 Electrodomésticos y aire', meters:'⚡ Medidores', other:'📌 Otro' },
-        conds:{ scratch:'Rayón leve', damaged:'Dañado / roto', dirty:'Sucio / mancha', missing:'Faltante', ok:'Buen estado' }
+        conds:{ scratch:'Rayón leve', damaged:'Dañado / roto', dirty:'Sucio / mancha', missing:'Faltante', ok:'Buen estado' },
+        aboutIntro:'Documentación sencilla del estado del inmueble en la entrada y salida.',
+        aboutLink:'Acerca de la app & Privacidad',
+        feedbackLink:'Enviar opinión / Reportar problema',
+        aboutTitle:'Acerca de SafeDeposit',
+        aboutWhatLabel:'¿Qué es?',
+        aboutWhat:'Una herramienta web que ayuda al inquilino a documentar el estado del inmueble antes de entrar o después de salir mediante fotos, notas y firma, y luego exportar un informe PDF.',
+        aboutPrivacyLabel:'Privacidad',
+        aboutPrivacy1:'Las fotos, la firma y los datos se guardan y procesan en tu dispositivo en esta versión.',
+        aboutPrivacy2:'No se usa ningún servidor para guardar tus fotos o tu informe.',
+        aboutPrivacy3:'Puedes descargar una copia de seguridad JSON y restaurarla después. No compartas el archivo de copia.',
+        aboutNoticeLabel:'Aviso importante',
+        aboutNotice:'Esta herramienta es solo una ayuda de documentación. No es asesoría legal ni un informe de inspección certificado. El valor del informe depende de los datos que introduce el usuario.',
+        aboutVersionLabel:'Versión',
+        closeBtn:'Cerrar'
       }
     };
 
