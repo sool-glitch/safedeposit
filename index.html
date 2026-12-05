@@ -54,6 +54,16 @@
     .sigw { border:1.5px solid #cbd5e1; border-radius:10px; background:#fff; overflow:hidden; }
     #sigCanvas { width:100%; height:150px; display:block; touch-action:none; cursor:crosshair; }
     .hint { font-size:.78rem; color:var(--mut); margin-top:5px; }
+
+    .about-box { background:#fff; border:1px solid var(--bd); border-radius:12px; padding:12px; margin:14px 0; font-size:.85rem; color:#334155; text-align:center; }
+    .about-box a { color:var(--p); font-weight:800; text-decoration:none; }
+    .about-modal { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:50; display:none; align-items:flex-end; justify-content:center; }
+    .about-card { background:#fff; width:100%; max-width:720px; max-height:85vh; overflow:auto; border-radius:16px 16px 0 0; padding:18px; }
+    .about-card h2 { font-size:1.1rem; margin-bottom:8px; }
+    .about-card p, .about-card li { font-size:.9rem; color:#334155; margin-bottom:8px; }
+    .about-card ul { padding-inline-start:18px; }
+    .close-about { margin-top:8px; }
+
     .bbar { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,.96); border-top:1px solid var(--bd); padding:10px 14px; z-index:20; }
     .bbar > div { max-width:720px; margin:auto; }
     .btn-pdf { background:#0f172a; color:#fff; }
@@ -173,7 +183,33 @@
       </div>
       <div class="pdisc" data-i18n="disc"></div>
     </section>
+
+    <section class="about-box no-print">
+      <div><strong>🛡️ SafeDeposit</strong> — توثيق بسيط لحالة العقار عند الاستلام والتسليم.</div>
+      <div style="margin-top:6px;">
+        <a href="#" onclick="openAbout(); return false;">عن التطبيق والخصوصية</a>
+        ·
+        <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener">إرسال ملاحظات / مشكلة</a>
+      </div>
+    </section>
   </main>
+
+  <div class="about-modal" id="aboutModal" role="dialog" aria-modal="true" aria-label="About SafeDeposit">
+    <div class="about-card">
+      <h2>عن SafeDeposit</h2>
+      <p><strong>ما هو؟</strong><br>أداة ويب تساعد المستأجر على توثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.</p>
+      <p><strong>الخصوصية</strong></p>
+      <ul>
+        <li>الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.</li>
+        <li>لا نستخدم خادمًا لحفظ صورك أو تقريرك.</li>
+        <li>عند إغلاق الصفحة وعدم حفظ التقرير، يمكن أن تضيع البيانات؛ صدّر PDF دائمًا بعد الانتهاء.</li>
+      </ul>
+      <p><strong>تنبيه مهم</strong></p>
+      <p>هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.</p>
+      <p><strong>الإصدار</strong><br>SafeDeposit v1.1</p>
+      <button class="btn btn-p close-about" onclick="closeAbout()">إغلاق</button>
+    </div>
+  </div>
 
   <div class="bbar no-print">
     <div><button type="button" class="btn btn-pdf" onclick="makePDF()" data-i18n="bPdf"></button></div>
@@ -322,6 +358,12 @@
     cv.addEventListener('pointerup', () => draw = false);
     cv.addEventListener('pointercancel', () => draw = false);
     function clearSig() { cx.clearRect(0,0,cv.width,cv.height); hasSig = false; }
+
+    function openAbout() { document.getElementById('aboutModal').style.display = 'flex'; }
+    function closeAbout() { document.getElementById('aboutModal').style.display = 'none'; }
+    document.getElementById('aboutModal').addEventListener('click', function(e) {
+      if (e.target.id === 'aboutModal') closeAbout();
+    });
 
     function makePDF() {
       if (!items.length) return alert(t('needIt'));
