@@ -114,19 +114,22 @@
     <div class="pill no-print" data-i18n="privacy"></div>
 
     <section class="card no-print">
-      <div class="ctitle"><span data-i18n="s1"></span></div>
+      <div class="ctitle">
+        <span data-i18n="s1"></span>
+        <button type="button" class="btn-s" onclick="newReport()" data-i18n="newReport"></button>
+      </div>
       <div class="fld">
         <label data-i18n="lAddr"></label>
-        <input type="text" id="inpAddr" data-ph="pAddr" />
+        <input type="text" id="inpAddr" data-ph="pAddr" oninput="saveSoon()" />
       </div>
       <div class="g2">
         <div class="fld">
           <label data-i18n="lTen"></label>
-          <input type="text" id="inpTen" data-ph="pTen" />
+          <input type="text" id="inpTen" data-ph="pTen" oninput="saveSoon()" />
         </div>
         <div class="fld">
           <label data-i18n="lLand"></label>
-          <input type="text" id="inpLand" data-ph="pLand" />
+          <input type="text" id="inpLand" data-ph="pLand" oninput="saveSoon()" />
         </div>
       </div>
     </section>
@@ -148,13 +151,13 @@
         <input type="file" id="galInput" accept="image/*" />
         <div id="prevWrap">
           <img id="prevImg" alt="Preview" /><br />
-          <button type="button" class="rmbtn" onclick="clearPhoto()" data-i18n="rmPhoto"></button>
+          <button type="button" class="rmbtn" onclick="clearPhoto(); saveSoon()" data-i18n="rmPhoto"></button>
         </div>
       </div>
 
       <div class="fld">
         <label data-i18n="lNote"></label>
-        <textarea id="inpNote" data-ph="pNote"></textarea>
+        <textarea id="inpNote" data-ph="pNote" oninput="saveSoon()"></textarea>
       </div>
       <button type="button" class="btn btn-p" onclick="addItem()" data-i18n="bAdd"></button>
     </section>
@@ -170,7 +173,7 @@
     <section class="card no-print">
       <div class="ctitle">
         <span data-i18n="s4"></span>
-        <button type="button" class="btn-s" onclick="clearSig()" data-i18n="bClr"></button>
+        <button type="button" class="btn-s" onclick="clearSig(); saveSoon()" data-i18n="bClr"></button>
       </div>
       <div class="sigw"><canvas id="sigCanvas" width="660" height="180"></canvas></div>
       <div class="hint" data-i18n="sHint"></div>
@@ -202,11 +205,11 @@
       <ul>
         <li>الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.</li>
         <li>لا نستخدم خادمًا لحفظ صورك أو تقريرك.</li>
-        <li>عند إغلاق الصفحة وعدم حفظ التقرير، يمكن أن تضيع البيانات؛ صدّر PDF دائمًا بعد الانتهاء.</li>
+        <li>تُحفظ مسودة آخر جلسة على الجهاز؛ استخدم زر “تقرير جديد” لمسحها نهائيًا.</li>
       </ul>
       <p><strong>تنبيه مهم</strong></p>
       <p>هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.</p>
-      <p><strong>الإصدار</strong><br>SafeDeposit v1.1</p>
+      <p><strong>الإصدار</strong><br>SafeDeposit v1.2</p>
       <button class="btn btn-p close-about" onclick="closeAbout()">إغلاق</button>
     </div>
   </div>
@@ -217,14 +220,17 @@
   <div id="toast"></div>
 
   <script>
-    let lang = 'ar', items = [], photoData = null;
+    let lang = 'ar', items = [], photoData = null, saveTimer = null;
     const rid = 'SD-' + Math.floor(100000 + Math.random() * 900000);
+    const DRAFT_KEY = 'safedeposit-draft-v1';
 
     const dict = {
       ar: {
         lBtn:'English 🌐', subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين', pdfTitle:'تقرير توثيق استلام عقار',
         rid:'رقم التقرير:', pdate:'التاريخ:', privacy:'🔒 خصوصية 100%: صورك تبقى داخل هاتفك ولا تُرفع لأي خادم.',
-        s1:'1. بيانات الشقة والأطراف', lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...',
+        s1:'1. بيانات الشقة والأطراف', newReport:'تقرير جديد 🗑️', restored:'تم استرجاع مسودتك السابقة ↩️', cleared:'تم بدء تقرير جديد ✅',
+        full:'المساحة ممتلئة — صدّر PDF ثم اضغط “تقرير جديد”', confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',
+        lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...',
         lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
         s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة',
         lPhoto:'صورة التوثيق', camTap:'📷 التقاط بالكاميرا', galTap:'🖼️ اختيار من المعرض',
@@ -241,7 +247,9 @@
       en: {
         lBtn:'العربية 🌐', subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
         rid:'Report ID:', pdate:'Date:', privacy:'🔒 100% Private: Photos stay on your device & are never uploaded.',
-        s1:'1. Property & Parties', lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...',
+        s1:'1. Property & Parties', newReport:'New report 🗑️', restored:'Previous draft restored ↩️', cleared:'New report started ✅',
+        full:'Storage full — export PDF then tap “New report”', confirmNew:'This will permanently delete current data. Continue?',
+        lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...',
         lTen:'Tenant Name', pTen:'Your full name', lLand:'Landlord (Optional)', pLand:'Landlord name',
         s2:'2. Add Photo or Note', lRoom:'Room / Area', lCond:'Condition',
         lPhoto:'Evidence Photo', camTap:'📷 Take Photo', galTap:'🖼️ Upload from Gallery',
@@ -264,14 +272,14 @@
     function toast(m) {
       const el = document.getElementById('toast');
       el.textContent = m; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2000);
+      setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.getElementById('langToggle').textContent = t('lBtn');
-      document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+      document.querySelectorAll('[data-i18n]').forEach(e => { const v = t(e.dataset.i18n); if (v) e.textContent = v; });
       document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
       const sr = document.getElementById('selRoom'), sc = document.getElementById('selCond');
       const vr = sr.value || 'living', vc = sc.value || 'scratch';
@@ -283,6 +291,84 @@
 
     function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); }
 
+    // ===== Autosave draft =====
+    function saveSoon() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDraft, 400);
+    }
+
+    function saveDraft() {
+      const cv = document.getElementById('sigCanvas');
+      const draft = {
+        lang,
+        addr: document.getElementById('inpAddr').value,
+        ten: document.getElementById('inpTen').value,
+        land: document.getElementById('inpLand').value,
+        note: document.getElementById('inpNote').value,
+        items,
+        photoData,
+        hasSig: sigIsDrawn(),
+        sig: sigIsDrawn() ? cv.toDataURL('image/png') : null
+      };
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } catch (e) {
+        toast(t('full'));
+      }
+    }
+
+    function sigIsDrawn() {
+      const cv = document.getElementById('sigCanvas');
+      const blank = document.createElement('canvas');
+      blank.width = cv.width; blank.height = cv.height;
+      return cv.toDataURL() !== blank.toDataURL();
+    }
+
+    function restoreDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.lang) { lang = d.lang; applyLang(); }
+        document.getElementById('inpAddr').value = d.addr || '';
+        document.getElementById('inpTen').value = d.ten || '';
+        document.getElementById('inpLand').value = d.land || '';
+        document.getElementById('inpNote').value = d.note || '';
+        items = Array.isArray(d.items) ? d.items : [];
+        photoData = d.photoData || null;
+        if (photoData) {
+          document.getElementById('prevImg').src = photoData;
+          document.getElementById('prevWrap').style.display = 'block';
+        }
+        if (d.sig) {
+          const img = new Image();
+          img.onload = function() {
+            const cv = document.getElementById('sigCanvas');
+            const cx = cv.getContext('2d');
+            cx.drawImage(img, 0, 0, cv.width, cv.height);
+          };
+          img.src = d.sig;
+        }
+        render();
+        toast(t('restored'));
+      } catch (e) { /* تجاهل بيانات قديمة تالفة */ }
+    }
+
+    function newReport() {
+      if (!confirm(t('confirmNew'))) return;
+      localStorage.removeItem(DRAFT_KEY);
+      document.getElementById('inpAddr').value = '';
+      document.getElementById('inpTen').value = '';
+      document.getElementById('inpLand').value = '';
+      document.getElementById('inpNote').value = '';
+      items = []; photoData = null;
+      clearPhoto();
+      clearSig();
+      render();
+      toast(t('cleared'));
+    }
+
+    // ===== Photos =====
     function receivePhoto(file) {
       if (!file) return;
       const r = new FileReader();
@@ -296,6 +382,7 @@
           photoData = c.toDataURL('image/jpeg', 0.72);
           document.getElementById('prevImg').src = photoData;
           document.getElementById('prevWrap').style.display = 'block';
+          saveSoon();
         };
         img.src = ev.target.result;
       };
@@ -312,6 +399,7 @@
       document.getElementById('prevWrap').style.display = 'none';
     }
 
+    // ===== Items =====
     function addItem() {
       const note = document.getElementById('inpNote').value.trim();
       if (!photoData && !note) return alert(t('needIn'));
@@ -323,11 +411,12 @@
       });
       document.getElementById('inpNote').value = '';
       clearPhoto(); render(); toast(t('toast'));
+      saveSoon();
     }
 
     function delItem(id) {
       if (!confirm(t('cDel'))) return;
-      items = items.filter(x => x.id !== id); render();
+      items = items.filter(x => x.id !== id); render(); saveSoon();
     }
 
     function render() {
@@ -349,15 +438,16 @@
         </div>`).join('');
     }
 
+    // ===== Signature =====
     const cv = document.getElementById('sigCanvas'), cx = cv.getContext('2d');
     cx.lineWidth = 3; cx.lineCap = 'round'; cx.strokeStyle = '#0f172a';
-    let draw = false, hasSig = false;
+    let draw = false;
     const pos = e => { const r = cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) }; };
-    cv.addEventListener('pointerdown', e => { e.preventDefault(); draw=true; hasSig=true; cv.setPointerCapture(e.pointerId); const p=pos(e); cx.beginPath(); cx.moveTo(p.x,p.y); });
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); draw=true; cv.setPointerCapture(e.pointerId); const p=pos(e); cx.beginPath(); cx.moveTo(p.x,p.y); });
     cv.addEventListener('pointermove', e => { if(!draw) return; e.preventDefault(); const p=pos(e); cx.lineTo(p.x,p.y); cx.stroke(); });
-    cv.addEventListener('pointerup', () => draw = false);
-    cv.addEventListener('pointercancel', () => draw = false);
-    function clearSig() { cx.clearRect(0,0,cv.width,cv.height); hasSig = false; }
+    cv.addEventListener('pointerup', () => { draw = false; saveSoon(); });
+    cv.addEventListener('pointercancel', () => { draw = false; saveSoon(); });
+    function clearSig() { cx.clearRect(0,0,cv.width,cv.height); }
 
     function openAbout() { document.getElementById('aboutModal').style.display = 'flex'; }
     function closeAbout() { document.getElementById('aboutModal').style.display = 'none'; }
@@ -379,12 +469,13 @@
         <div><strong>${esc(t('lLand'))}:</strong> ${esc(land)}</div>
         <div><strong>${esc(t('tot'))}:</strong> ${items.length} | <strong>${esc(t('iss'))}:</strong> ${iss}</div>`;
       const sw = document.getElementById('pSigW');
-      if (hasSig) { document.getElementById('pSigI').src = cv.toDataURL('image/png'); sw.style.display = 'block'; }
+      if (sigIsDrawn()) { document.getElementById('pSigI').src = cv.toDataURL('image/png'); sw.style.display = 'block'; }
       else { sw.style.display = 'none'; }
       window.print();
     }
 
     applyLang();
+    restoreDraft();
   </script>
 </body>
 </html>
