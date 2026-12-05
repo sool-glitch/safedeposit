@@ -17,10 +17,11 @@
     main { max-width:720px; margin:14px auto; padding:0 12px; }
     .pill { background:#ccfbf1; color:var(--pd); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; font-size:.82rem; font-weight:600; text-align:center; margin-bottom:14px; }
     .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-    .ctitle { font-size:1rem; font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; color:var(--pd); }
+    .ctitle { font-size:1rem; font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--pd); flex-wrap:wrap; }
     .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     @media (max-width:520px){ .g2 { grid-template-columns:1fr; } }
     .photo-buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mini-actions { display:flex; gap:6px; flex-wrap:wrap; }
     .fld { margin-bottom:10px; }
     .fld label { display:block; font-size:.84rem; font-weight:700; margin-bottom:4px; color:#334155; }
     input[type="text"],select,textarea { width:100%; font-size:16px; padding:10px 12px; border:1.5px solid var(--bd); border-radius:10px; background:#f8fafc; color:var(--txt); font-family:inherit; }
@@ -29,7 +30,7 @@
     .pbox { display:flex; align-items:center; justify-content:center; text-align:center; padding:15px 10px; border:2px dashed #94a3b8; border-radius:12px; background:#f8fafc; color:#334155; font-weight:700; font-size:.92rem; cursor:pointer; }
     .cam { border-color:#0f766e; background:#ecfdf5; color:#115e59; }
     .gal { border-color:#64748b; }
-    #camInput,#galInput { display:none; }
+    #camInput,#galInput,#backupInput { display:none; }
     #prevWrap { display:none; margin-top:10px; text-align:center; }
     #prevImg { max-width:100%; max-height:220px; border-radius:10px; border:1px solid var(--bd); }
     .rmbtn { margin-top:6px; background:#fee2e2; color:var(--err); border:none; padding:5px 12px; border-radius:8px; font-size:.8rem; font-weight:700; cursor:pointer; }
@@ -54,7 +55,6 @@
     .sigw { border:1.5px solid #cbd5e1; border-radius:10px; background:#fff; overflow:hidden; }
     #sigCanvas { width:100%; height:150px; display:block; touch-action:none; cursor:crosshair; }
     .hint { font-size:.78rem; color:var(--mut); margin-top:5px; }
-
     .about-box { background:#fff; border:1px solid var(--bd); border-radius:12px; padding:12px; margin:14px 0; font-size:.85rem; color:#334155; text-align:center; }
     .about-box a { color:var(--p); font-weight:800; text-decoration:none; }
     .about-modal { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:50; display:none; align-items:flex-end; justify-content:center; }
@@ -63,7 +63,6 @@
     .about-card p, .about-card li { font-size:.9rem; color:#334155; margin-bottom:8px; }
     .about-card ul { padding-inline-start:18px; }
     .close-about { margin-top:8px; }
-
     .bbar { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,.96); border-top:1px solid var(--bd); padding:10px 14px; z-index:20; }
     .bbar > div { max-width:720px; margin:auto; }
     .btn-pdf { background:#0f172a; color:#fff; }
@@ -116,8 +115,13 @@
     <section class="card no-print">
       <div class="ctitle">
         <span data-i18n="s1"></span>
-        <button type="button" class="btn-s" onclick="newReport()" data-i18n="newReport"></button>
+        <div class="mini-actions">
+          <button type="button" class="btn-s" onclick="exportBackup()" data-i18n="backup"></button>
+          <label class="btn-s" for="backupInput" data-i18n="restore" style="cursor:pointer;"></label>
+          <button type="button" class="btn-s" onclick="newReport()" data-i18n="newReport"></button>
+        </div>
       </div>
+      <input type="file" id="backupInput" accept="application/json,.json" />
       <div class="fld">
         <label data-i18n="lAddr"></label>
         <input type="text" id="inpAddr" data-ph="pAddr" oninput="saveSoon()" />
@@ -205,11 +209,12 @@
       <ul>
         <li>الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.</li>
         <li>لا نستخدم خادمًا لحفظ صورك أو تقريرك.</li>
-        <li>تُحفظ مسودة آخر جلسة على الجهاز؛ استخدم زر “تقرير جديد” لمسحها نهائيًا.</li>
+        <li>يمكنك تنزيل نسخة احتياطية (JSON) واسترجاعها في أي وقت.</li>
+        <li>ملف النسخة الاحتياطية يحتوي بياناتك؛ لا تشاركه مع أي شخص.</li>
       </ul>
       <p><strong>تنبيه مهم</strong></p>
       <p>هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.</p>
-      <p><strong>الإصدار</strong><br>SafeDeposit v1.2</p>
+      <p><strong>الإصدار</strong><br>SafeDeposit v1.3</p>
       <button class="btn btn-p close-about" onclick="closeAbout()">إغلاق</button>
     </div>
   </div>
@@ -228,8 +233,14 @@
       ar: {
         lBtn:'English 🌐', subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين', pdfTitle:'تقرير توثيق استلام عقار',
         rid:'رقم التقرير:', pdate:'التاريخ:', privacy:'🔒 خصوصية 100%: صورك تبقى داخل هاتفك ولا تُرفع لأي خادم.',
-        s1:'1. بيانات الشقة والأطراف', newReport:'تقرير جديد 🗑️', restored:'تم استرجاع مسودتك السابقة ↩️', cleared:'تم بدء تقرير جديد ✅',
-        full:'المساحة ممتلئة — صدّر PDF ثم اضغط “تقرير جديد”', confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',
+        s1:'1. بيانات الشقة والأطراف',
+        newReport:'تقرير جديد 🗑️', backup:'💾 نسخة احتياطية', restore:'📂 استرجاع',
+        restored:'تم استرجاع مسودتك السابقة ↩️', cleared:'تم بدء تقرير جديد ✅',
+        backupDone:'تم تنزيل النسخة الاحتياطية ✅', restoreDone:'تم استرجاع النسخة ✅',
+        badBackup:'ملف غير صالح — استخدم ملف JSON من SafeDeposit',
+        confirmRestore:'سيتم استبدال البيانات الحالية بهذه النسخة. متابعة؟',
+        full:'المساحة ممتلئة — صدّر PDF ثم اضغط “تقرير جديد”',
+        confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',
         lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...',
         lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
         s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة',
@@ -247,8 +258,14 @@
       en: {
         lBtn:'العربية 🌐', subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
         rid:'Report ID:', pdate:'Date:', privacy:'🔒 100% Private: Photos stay on your device & are never uploaded.',
-        s1:'1. Property & Parties', newReport:'New report 🗑️', restored:'Previous draft restored ↩️', cleared:'New report started ✅',
-        full:'Storage full — export PDF then tap “New report”', confirmNew:'This will permanently delete current data. Continue?',
+        s1:'1. Property & Parties',
+        newReport:'New report 🗑️', backup:'💾 Backup', restore:'📂 Restore',
+        restored:'Previous draft restored ↩️', cleared:'New report started ✅',
+        backupDone:'Backup downloaded ✅', restoreDone:'Backup restored ✅',
+        badBackup:'Invalid file — please use a SafeDeposit JSON backup',
+        confirmRestore:'Current data will be replaced by this backup. Continue?',
+        full:'Storage full — export PDF then tap “New report”',
+        confirmNew:'This will permanently delete current data. Continue?',
         lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...',
         lTen:'Tenant Name', pTen:'Your full name', lLand:'Landlord (Optional)', pLand:'Landlord name',
         s2:'2. Add Photo or Note', lRoom:'Room / Area', lCond:'Condition',
@@ -268,11 +285,12 @@
     const t = k => dict[lang][k];
     const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const now = () => { const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+    const val = id => document.getElementById(id).value;
 
     function toast(m) {
       const el = document.getElementById('toast');
       el.textContent = m; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
+      setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function applyLang() {
@@ -291,30 +309,10 @@
 
     function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); }
 
-    // ===== Autosave draft =====
+    // ===== Draft & Backup =====
     function saveSoon() {
       clearTimeout(saveTimer);
       saveTimer = setTimeout(saveDraft, 400);
-    }
-
-    function saveDraft() {
-      const cv = document.getElementById('sigCanvas');
-      const draft = {
-        lang,
-        addr: document.getElementById('inpAddr').value,
-        ten: document.getElementById('inpTen').value,
-        land: document.getElementById('inpLand').value,
-        note: document.getElementById('inpNote').value,
-        items,
-        photoData,
-        hasSig: sigIsDrawn(),
-        sig: sigIsDrawn() ? cv.toDataURL('image/png') : null
-      };
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-      } catch (e) {
-        toast(t('full'));
-      }
     }
 
     function sigIsDrawn() {
@@ -324,35 +322,99 @@
       return cv.toDataURL() !== blank.toDataURL();
     }
 
-    function restoreDraft() {
-      try {
-        const raw = localStorage.getItem(DRAFT_KEY);
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        if (d.lang) { lang = d.lang; applyLang(); }
-        document.getElementById('inpAddr').value = d.addr || '';
-        document.getElementById('inpTen').value = d.ten || '';
-        document.getElementById('inpLand').value = d.land || '';
-        document.getElementById('inpNote').value = d.note || '';
-        items = Array.isArray(d.items) ? d.items : [];
-        photoData = d.photoData || null;
-        if (photoData) {
-          document.getElementById('prevImg').src = photoData;
-          document.getElementById('prevWrap').style.display = 'block';
-        }
-        if (d.sig) {
-          const img = new Image();
-          img.onload = function() {
-            const cv = document.getElementById('sigCanvas');
-            const cx = cv.getContext('2d');
-            cx.drawImage(img, 0, 0, cv.width, cv.height);
-          };
-          img.src = d.sig;
-        }
-        render();
-        toast(t('restored'));
-      } catch (e) { /* تجاهل بيانات قديمة تالفة */ }
+    function buildDraft() {
+      const cv = document.getElementById('sigCanvas');
+      const hasSig = sigIsDrawn();
+      return {
+        app: 'safedeposit', version: 1,
+        lang,
+        addr: val('inpAddr'), ten: val('inpTen'), land: val('inpLand'), note: val('inpNote'),
+        items, photoData,
+        sig: hasSig ? cv.toDataURL('image/png') : null
+      };
     }
+
+    function applyDraftObject(d) {
+      lang = (d.lang && dict[d.lang]) ? d.lang : 'ar';
+      items = Array.isArray(d.items) ? d.items : [];
+      photoData = d.photoData || null;
+      applyLang();
+      document.getElementById('inpAddr').value = d.addr || '';
+      document.getElementById('inpTen').value = d.ten || '';
+      document.getElementById('inpLand').value = d.land || '';
+      document.getElementById('inpNote').value = d.note || '';
+      if (photoData) {
+        document.getElementById('prevImg').src = photoData;
+        document.getElementById('prevWrap').style.display = 'block';
+      } else {
+        document.getElementById('prevWrap').style.display = 'none';
+      }
+      clearSig();
+      if (d.sig) {
+        const img = new Image();
+        img.onload = function() {
+          const cv = document.getElementById('sigCanvas');
+          const cx = cv.getContext('2d');
+          cx.drawImage(img, 0, 0, cv.width, cv.height);
+        };
+        img.src = d.sig;
+      }
+      saveDraft();
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(buildDraft()));
+      } catch (e) {
+        toast(t('full'));
+      }
+    }
+
+    function restoreDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        applyDraftObject(d);
+        if ((d.items && d.items.length) || d.addr) toast(t('restored'));
+      } catch (e) {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(buildDraft())], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'safedeposit-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+      toast(t('backupDone'));
+    }
+
+    function importBackup(file) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!d || !Array.isArray(d.items)) throw new Error('bad');
+          if (!confirm(t('confirmRestore'))) return;
+          applyDraftObject(d);
+          toast(t('restoreDone'));
+        } catch (e) {
+          alert(t('badBackup'));
+        }
+      };
+      r.readAsText(file);
+    }
+
+    document.getElementById('backupInput').addEventListener('change', e => {
+      importBackup(e.target.files[0]);
+      e.target.value = '';
+    });
 
     function newReport() {
       if (!confirm(t('confirmNew'))) return;
@@ -457,9 +519,9 @@
 
     function makePDF() {
       if (!items.length) return alert(t('needIt'));
-      const addr = document.getElementById('inpAddr').value.trim() || t('none');
-      const ten = document.getElementById('inpTen').value.trim() || t('none');
-      const land = document.getElementById('inpLand').value.trim() || t('none');
+      const addr = val('inpAddr').trim() || t('none');
+      const ten = val('inpTen').trim() || t('none');
+      const land = val('inpLand').trim() || t('none');
       const iss = items.filter(x => x.cond !== 'ok').length;
       document.getElementById('pRid').textContent = rid;
       document.getElementById('pDate').textContent = now();
