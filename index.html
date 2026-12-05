@@ -4,20 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SafeDeposit" />
+  <meta name="description" content="SafeDeposit - توثيق حالة العقار عند الاستلام والتسليم مع صور وتوقيع وتقرير PDF. الصور تبقى على هاتفك." />
   <title>SafeDeposit | Move-in Property Inspection</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root { --p:#0f766e; --pd:#115e59; --bg:#f1f5f9; --txt:#0f172a; --mut:#64748b; --bd:#e2e8f0; --err:#dc2626; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; padding-bottom:90px; }
-    header { background:linear-gradient(135deg,var(--p),#0d9488); color:#fff; padding:16px; position:sticky; top:0; z-index:20; }
+    header { background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:20; box-shadow:0 2px 12px rgba(0,0,0,.15); }
     .hin { max-width:720px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    header h1 { font-size:1.15rem; font-weight:800; }
-    header p { font-size:.76rem; opacity:.92; }
+    .logo-badge { width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:1.35rem; border:1px solid rgba(255,255,255,.35); }
+    .brand-wrap { display:flex; align-items:center; gap:10px; }
+    .brand-text h1 { font-size:1.12rem; font-weight:800; letter-spacing:.2px; }
+    .brand-text p { font-size:.72rem; opacity:.92; }
     .lsel { background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.45); padding:6px 10px; border-radius:999px; font-size:.84rem; font-weight:700; }
     .lsel option { color:#0f172a; background:#fff; }
     main { max-width:720px; margin:14px auto; padding:0 12px; }
     .pill { background:#ccfbf1; color:var(--pd); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; font-size:.82rem; font-weight:600; text-align:center; margin-bottom:14px; }
-    .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:16px; margin-bottom:14px; }
+    .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
     .ctitle { font-size:1rem; font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--pd); flex-wrap:wrap; }
     .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     @media (max-width:520px){ .g2 { grid-template-columns:1fr; } }
@@ -37,13 +45,14 @@
     .rmbtn { margin-top:6px; background:#fee2e2; color:var(--err); border:none; padding:5px 12px; border-radius:8px; font-size:.8rem; font-weight:700; cursor:pointer; }
     .btn { width:100%; border:none; border-radius:12px; padding:13px 16px; font-size:1rem; font-weight:800; cursor:pointer; font-family:inherit; }
     .btn-p { background:var(--p); color:#fff; }
+    .btn-dark { background:#0f172a; color:#fff; }
     .btn-s { background:#e2e8f0; color:#334155; border:none; border-radius:8px; padding:6px 12px; font-size:.8rem; font-weight:700; cursor:pointer; }
     .badge { background:var(--p); color:#fff; font-size:.8rem; padding:2px 10px; border-radius:999px; }
     .empty { text-align:center; color:var(--mut); padding:24px 10px; font-size:.92rem; }
     .item { border:1px solid var(--bd); border-radius:12px; padding:12px; margin-bottom:12px; background:#fff; }
     .itop { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
     .iroom { font-weight:800; font-size:.95rem; }
-    .tag { font-size:.76rem; font-weight:800; padding:3px 10px; border-radius:999px; }
+    .tag { font-size:.76rem; font-weight:800; padding:3px 10px; border-radius:999px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .tag-ok { background:#dcfce7; color:#166534; }
     .tag-scratch { background:#fef9c3; color:#854d0e; }
     .tag-dirty { background:#ffedd5; color:#9a3412; }
@@ -53,6 +62,11 @@
     .inote { font-size:.92rem; color:#1e293b; white-space:pre-wrap; margin-bottom:6px; }
     .ifoot { display:flex; justify-content:space-between; align-items:center; font-size:.76rem; color:var(--mut); border-top:1px solid #f1f5f9; padding-top:6px; }
     .del { background:none; border:none; color:var(--err); font-weight:700; font-size:.8rem; cursor:pointer; }
+    .reports-list { display:flex; flex-direction:column; gap:8px; }
+    .report-row { border:1px solid var(--bd); border-radius:12px; padding:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#f8fafc; }
+    .report-title { font-weight:800; font-size:.9rem; }
+    .report-meta { color:var(--mut); font-size:.75rem; margin-top:2px; }
+    .report-actions { display:flex; gap:6px; flex-shrink:0; }
     .sigw { border:1.5px solid #cbd5e1; border-radius:10px; background:#fff; overflow:hidden; }
     #sigCanvas { width:100%; height:150px; display:block; touch-action:none; cursor:crosshair; }
     .hint { font-size:.78rem; color:var(--mut); margin-top:5px; }
@@ -65,7 +79,7 @@
     .about-card ul { padding-inline-start:18px; }
     .close-about { margin-top:8px; }
     .bbar { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,.96); border-top:1px solid var(--bd); padding:10px 14px; z-index:20; }
-    .bbar > div { max-width:720px; margin:auto; }
+    .bbar > div { max-width:720px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .btn-pdf { background:#0f172a; color:#fff; }
     #toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:9px 18px; border-radius:999px; font-size:.85rem; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s; z-index:30; }
     #toast.show { opacity:1; }
@@ -88,15 +102,15 @@
 <body>
   <header class="no-print">
     <div class="hin">
-      <div>
-        <h1>🛡️ SafeDeposit</h1>
-        <p data-i18n="subtitle"></p>
+      <div class="brand-wrap">
+        <div class="logo-badge">🛡️</div>
+        <div class="brand-text">
+          <h1>SafeDeposit</h1>
+          <p data-i18n="subtitle"></p>
+        </div>
       </div>
       <select id="langSelect" class="lsel" aria-label="Language">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="es">Español</option>
+        <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option>
       </select>
     </div>
   </header>
@@ -104,19 +118,22 @@
   <main>
     <section class="print-only">
       <div class="phdr">
-        <div>
-          <h1 data-i18n="pdfTitle"></h1>
-          <div style="font-size:.82rem;color:#475569;">SafeDeposit Move-In Inspection Report</div>
-        </div>
-        <div style="text-align:end;font-size:.8rem;color:#475569;">
-          <div><strong data-i18n="rid"></strong> <span id="pRid"></span></div>
-          <div><strong data-i18n="pdate"></strong> <span id="pDate"></span></div>
-        </div>
+        <div><h1 data-i18n="pdfTitle"></h1><div style="font-size:.82rem;color:#475569;">SafeDeposit Move-In Inspection Report</div></div>
+        <div style="text-align:end;font-size:.8rem;color:#475569;"><div><strong data-i18n="rid"></strong> <span id="pRid"></span></div><div><strong data-i18n="pdate"></strong> <span id="pDate"></span></div></div>
       </div>
       <div class="pmeta" id="pMeta"></div>
     </section>
 
     <div class="pill no-print" data-i18n="privacy"></div>
+
+    <!-- Reports Library -->
+    <section class="card no-print">
+      <div class="ctitle">
+        <span data-i18n="savedReports"></span>
+        <button type="button" class="btn-s" onclick="saveReport()" data-i18n="saveReport"></button>
+      </div>
+      <div id="reportsList" class="reports-list"></div>
+    </section>
 
     <section class="card no-print">
       <div class="ctitle">
@@ -161,10 +178,7 @@
     </section>
 
     <section class="card no-print">
-      <div class="ctitle">
-        <span data-i18n="s4"></span>
-        <button type="button" class="btn-s" onclick="clearSig(); saveSoon()" data-i18n="bClr"></button>
-      </div>
+      <div class="ctitle"><span data-i18n="s4"></span><button type="button" class="btn-s" onclick="clearSig(); saveSoon()" data-i18n="bClr"></button></div>
       <div class="sigw"><canvas id="sigCanvas" width="660" height="180"></canvas></div>
       <div class="hint" data-i18n="sHint"></div>
     </section>
@@ -176,10 +190,7 @@
 
     <section class="about-box no-print">
       <div><strong>🛡️ SafeDeposit</strong> — <span data-i18n="aboutIntro"></span></div>
-      <div style="margin-top:6px;">
-        <a href="#" onclick="openAbout(); return false;" data-i18n="aboutLink"></a> ·
-        <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener" data-i18n="feedbackLink"></a>
-      </div>
+      <div style="margin-top:6px;"><a href="#" onclick="openAbout(); return false;" data-i18n="aboutLink"></a> · <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener" data-i18n="feedbackLink"></a></div>
     </section>
   </main>
 
@@ -188,335 +199,132 @@
       <h2 data-i18n="aboutTitle"></h2>
       <p><strong data-i18n="aboutWhatLabel"></strong><br><span data-i18n="aboutWhat"></span></p>
       <p><strong data-i18n="aboutPrivacyLabel"></strong></p>
-      <ul>
-        <li data-i18n="aboutPrivacy1"></li>
-        <li data-i18n="aboutPrivacy2"></li>
-        <li data-i18n="aboutPrivacy3"></li>
-      </ul>
+      <ul><li data-i18n="aboutPrivacy1"></li><li data-i18n="aboutPrivacy2"></li><li data-i18n="aboutPrivacy3"></li></ul>
       <p><strong data-i18n="aboutNoticeLabel"></strong></p>
       <p data-i18n="aboutNotice"></p>
-      <p><strong data-i18n="aboutVersionLabel"></strong><br>SafeDeposit v1.6</p>
+      <p><strong data-i18n="aboutVersionLabel"></strong><br>SafeDeposit v1.7</p>
       <button class="btn btn-p close-about" onclick="closeAbout()" data-i18n="closeBtn"></button>
     </div>
   </div>
 
   <div class="bbar no-print">
-    <div><button type="button" class="btn btn-pdf" onclick="makePDF()" data-i18n="bPdf"></button></div>
+    <div>
+      <button type="button" class="btn btn-dark" onclick="saveReport()" data-i18n="saveReportShort"></button>
+      <button type="button" class="btn btn-pdf" onclick="makePDF()" data-i18n="bPdf"></button>
+    </div>
   </div>
   <div id="toast"></div>
 
   <script>
-    let lang = 'ar', items = [], photoData = null, saveTimer = null;
-    const rid = 'SD-' + Math.floor(100000 + Math.random() * 900000);
-    const DRAFT_KEY = 'safedeposit-draft-v1';
+    let lang='ar', items=[], photoData=null, saveTimer=null, currentReportId=null;
+    const rid='SD-'+Math.floor(100000+Math.random()*900000);
+    const CURRENT_KEY='safedeposit-current-v2';
+    const REPORTS_KEY='safedeposit-reports-v2';
 
-    const dict = {
-      ar: {
-        subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين', pdfTitle:'تقرير توثيق استلام عقار',
-        rid:'رقم التقرير:', pdate:'التاريخ:', privacy:'🔒 خصوصية 100%: صورك تبقى داخل هاتفك ولا تُرفع لأي خادم.',
-        s1:'1. بيانات الشقة والأطراف', newReport:'تقرير جديد 🗑️', backup:'💾 نسخة احتياطية', restore:'📂 استرجاع',
-        restored:'تم استرجاع مسودتك السابقة ↩️', cleared:'تم بدء تقرير جديد ✅', backupDone:'تم تنزيل النسخة الاحتياطية ✅', restoreDone:'تم استرجاع النسخة ✅',
-        badBackup:'ملف غير صالح — استخدم ملف JSON من SafeDeposit', confirmRestore:'سيتم استبدال البيانات الحالية بهذه النسخة. متابعة؟',
-        full:'المساحة ممتلئة — صدّر PDF ثم اضغط “تقرير جديد”', confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',
-        lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...', lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
-        s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة', lPhoto:'صورة التوثيق', camTap:'📷 التقاط بالكاميرا', galTap:'🖼️ اختيار من المعرض',
-        rmPhoto:'حذف الصورة', lNote:'وصف العيب أو الملاحظة', pNote:'مثال: خدش في باب المطبخ قبل الاستلام...',
-        bAdd:'➕ إضافة إلى التقرير', s3:'3. العناصر الموثّقة', empty:'لم تضف أي ملاحظات بعد. ابدأ بأول غرفة!',
-        s4:'4. توقيع المستأجر', bClr:'مسح', sHint:'وقّع بإصبعك داخل المربع أعلاه', bPdf:'📄 حفظ / طباعة التقرير (PDF)', del:'حذف 🗑️', cDel:'هل تريد حذف هذا العنصر؟',
-        needIn:'يرجى إضافة صورة أو كتابة ملاحظة أولاً.', needIt:'أضف عنصراً واحداً على الأقل أولاً.', toast:'✅ تمت الإضافة للتقرير', none:'غير محدد', tot:'الإجمالي', iss:'عيوب/ملاحظات',
-        disc:'تم إنشاء هذا التقرير محليًا عبر SafeDeposit لتوثيق حالة العقار عند الاستلام.',
-        rooms:{ living:'🛋️ الصالة', kitchen:'🍳 المطبخ', bedroom:'🛏️ غرفة النوم', bathroom:'🚿 الحمّام', entrance:'🚪 المدخل', balcony:'🌇 الشرفة', appliances:'🔌 الأجهزة والمكيفات', meters:'⚡ العدادات', other:'📌 أخرى' },
-        conds:{ scratch:'خدش بسيط', damaged:'تالف / مكسور', dirty:'متسخ / بقعة', missing:'مفقود', ok:'سليم' },
-        aboutIntro:'توثيق بسيط لحالة العقار عند الاستلام والتسليم.',
-        aboutLink:'عن التطبيق والخصوصية',
-        feedbackLink:'ملاحظات / مشكلة',
-        aboutTitle:'عن SafeDeposit',
-        aboutWhatLabel:'ما هو؟',
-        aboutWhat:'أداة ويب تساعد المستأجر على توثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.',
-        aboutPrivacyLabel:'الخصوصية',
-        aboutPrivacy1:'الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك / متصفحك في هذه النسخة.',
-        aboutPrivacy2:'لا نستخدم خادمًا لحفظ صورك أو تقريرك.',
-        aboutPrivacy3:'يمكنك تنزيل نسخة احتياطية JSON واسترجاعها لاحقًا. لا تشارك ملف النسخة الاحتياطية.',
-        aboutNoticeLabel:'تنبيه مهم',
-        aboutNotice:'هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.',
-        aboutVersionLabel:'الإصدار',
-        closeBtn:'إغلاق'
-      },
-      en: {
-        subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
-        rid:'Report ID:', pdate:'Date:', privacy:'🔒 100% Private: Photos stay on your device & are never uploaded.',
-        s1:'1. Property & parties', newReport:'New report 🗑️', backup:'💾 Backup', restore:'📂 Restore',
-        restored:'Previous draft restored ↩️', cleared:'New report started ✅', backupDone:'Backup downloaded ✅', restoreDone:'Backup restored ✅',
-        badBackup:'Invalid file — please use a SafeDeposit JSON backup', confirmRestore:'Current data will be replaced by this backup. Continue?',
-        full:'Storage full — export PDF then tap “New report”', confirmNew:'This will permanently delete current data. Continue?',
-        lAddr:'Property address / unit', pAddr:'e.g., Apt 4B, 120 Main St...', lTen:'Tenant name', pTen:'Your full name', lLand:'Landlord (optional)', pLand:'Landlord name',
-        s2:'2. Add photo or note', lRoom:'Room / area', lCond:'Condition', lPhoto:'Evidence photo', camTap:'📷 Take photo', galTap:'🖼️ Upload from gallery',
-        rmPhoto:'Remove photo', lNote:'Description / notes', pNote:'e.g., Scratch on kitchen cabinet door before move-in...',
-        bAdd:'➕ Add to report', s3:'3. Documented items', empty:'No items yet. Start inspecting your first room!',
-        s4:'4. Tenant signature', bClr:'Clear', sHint:'Sign with your finger inside the box above', bPdf:'📄 Save / print PDF report', del:'Delete 🗑️', cDel:'Delete this item?',
-        needIn:'Please add a photo or note first.', needIt:'Please add at least one item first.', toast:'✅ Added to report', none:'Not specified', tot:'Total', iss:'Issues',
-        disc:'Generated locally using SafeDeposit to document property condition upon move-in.',
-        rooms:{ living:'🛋️ Living room', kitchen:'🍳 Kitchen', bedroom:'🛏️ Bedroom', bathroom:'🚿 Bathroom', entrance:'🚪 Entrance', balcony:'🌇 Balcony', appliances:'🔌 Appliances & AC', meters:'⚡ Utility meters', other:'📌 Other' },
-        conds:{ scratch:'Minor scratch', damaged:'Damaged / broken', dirty:'Dirty / stain', missing:'Missing item', ok:'Good condition' },
-        aboutIntro:'Simple move-in/out property documentation.',
-        aboutLink:'About this app & privacy',
-        feedbackLink:'Send feedback / report issue',
-        aboutTitle:'About SafeDeposit',
-        aboutWhatLabel:'What is it?',
-        aboutWhat:'A web tool that helps tenants document property condition before move-in or after move-out using photos, notes and signature, then export a PDF report.',
-        aboutPrivacyLabel:'Privacy',
-        aboutPrivacy1:'Photos, signature and data are stored and processed on your device in this version.',
-        aboutPrivacy2:'No server is used to store your photos or report.',
-        aboutPrivacy3:'You can download a JSON backup and restore it later. Do not share the backup file.',
-        aboutNoticeLabel:'Important notice',
-        aboutNotice:'This tool is a documentation aid only, not legal advice or a certified inspection report. Report value depends on what the user enters.',
-        aboutVersionLabel:'Version',
-        closeBtn:'Close'
-      },
-      fr: {
-        subtitle:'État des lieux d’entrée pour protéger votre dépôt de garantie', pdfTitle:'Rapport d’état des lieux d’entrée',
-        rid:'N° de rapport :', pdate:'Date :', privacy:'🔒 100% privé : vos photos restent sur votre appareil.',
-        s1:'1. Logement & parties', newReport:'Nouveau rapport 🗑️', backup:'💾 Sauvegarde', restore:'📂 Restaurer',
-        restored:'Votre brouillon précédent a été restauré ↩️', cleared:'Nouveau rapport démarré ✅', backupDone:'Sauvegarde téléchargée ✅', restoreDone:'Sauvegarde restaurée ✅',
-        badBackup:'Fichier invalide — utilisez une sauvegarde JSON SafeDeposit', confirmRestore:'Les données actuelles seront remplacées par cette sauvegarde. Continuer ?',
-        full:'Espace plein — exportez le PDF puis touchez « Nouveau rapport »', confirmNew:'Toutes les données seront supprimées définitivement. Continuer ?',
-        lAddr:'Adresse du logement / appartement', pAddr:'ex. : Appt 4B, 12 rue des Lilas...', lTen:'Nom du locataire', pTen:'Votre nom complet', lLand:'Bailleur (facultatif)', pLand:'Nom du bailleur',
-        s2:'2. Ajouter une photo ou une note', lRoom:'Pièce / zone', lCond:'État', lPhoto:'Photo de constat', camTap:'📷 Prendre une photo', galTap:'🖼️ Importer depuis la galerie',
-        rmPhoto:'Supprimer la photo', lNote:'Description / notes', pNote:'ex. : Rayure sur la porte du placard avant l’entrée...',
-        bAdd:'➕ Ajouter au rapport', s3:'3. Éléments documentés', empty:'Aucun élément pour l’instant. Commencez par la première pièce !',
-        s4:'4. Signature du locataire', bClr:'Effacer', sHint:'Signez avec votre doigt dans le cadre ci-dessus', bPdf:'📄 Enregistrer / imprimer le rapport (PDF)', del:'Supprimer 🗑️', cDel:'Supprimer cet élément ?',
-        needIn:'Veuillez d’abord ajouter une photo ou une note.', needIt:'Ajoutez au moins un élément d’abord.', toast:'✅ Ajouté au rapport', none:'Non précisé', tot:'Total', iss:'Défauts',
-        disc:'Généré localement avec SafeDeposit pour documenter l’état du logement à l’entrée.',
-        rooms:{ living:'🛋️ Salon / séjour', kitchen:'🍳 Cuisine', bedroom:'🛏️ Chambre', bathroom:'🚿 Salle de bain', entrance:'🚪 Entrée / couloir', balcony:'🌇 Balcon / terrasse', appliances:'🔌 Électroménager & clim.', meters:'⚡ Compteurs', other:'📌 Autre' },
-        conds:{ scratch:'Rayure légère', damaged:'Endommagé / cassé', dirty:'Sale / tache', missing:'Manquant', ok:'Bon état' },
-        aboutIntro:'Documentation simple de l’état du logement.',
-        aboutLink:'À propos & confidentialité',
-        feedbackLink:'Envoyer un commentaire / signaler un problème',
-        aboutTitle:'À propos de SafeDeposit',
-        aboutWhatLabel:'Qu’est-ce que c’est ?',
-        aboutWhat:'Un outil web qui aide le locataire à documenter l’état du logement avant l’entrée ou après la sortie via des photos, des notes et une signature, puis à exporter un rapport PDF.',
-        aboutPrivacyLabel:'Confidentialité',
-        aboutPrivacy1:'Les photos, la signature et les données sont stockées et traitées sur votre appareil dans cette version.',
-        aboutPrivacy2:'Aucun serveur n’est utilisé pour conserver vos photos ou votre rapport.',
-        aboutPrivacy3:'Vous pouvez télécharger une sauvegarde JSON et la restaurer plus tard. Ne partagez pas le fichier de sauvegarde.',
-        aboutNoticeLabel:'Avertissement important',
-        aboutNotice:'Cet outil est uniquement une aide à la documentation. Il ne constitue pas un avis juridique ni un rapport d’inspection certifié. La valeur du rapport dépend de ce que l’utilisateur saisit.',
-        aboutVersionLabel:'Version',
-        closeBtn:'Fermer'
-      },
-      es: {
-        subtitle:'Inspección de entrada para proteger tu depósito', pdfTitle:'Informe de inspección de entrada',
-        rid:'N.º de informe:', pdate:'Fecha:', privacy:'🔒 100% privado: tus fotos permanecen en tu dispositivo.',
-        s1:'1. Propiedad y partes', newReport:'Nuevo informe 🗑️', backup:'💾 Copia', restore:'📂 Restaurar',
-        restored:'Borrador anterior restaurado ↩️', cleared:'Nuevo informe iniciado ✅', backupDone:'Copia descargada ✅', restoreDone:'Copia restaurada ✅',
-        badBackup:'Archivo no válido — usa un JSON de SafeDeposit', confirmRestore:'Los datos actuales se reemplazarán por esta copia. ¿Continuar?',
-        full:'Espacio lleno — exporta el PDF y toca «Nuevo informe»', confirmNew:'Se borrarán todos los datos definitivamente. ¿Continuar?',
-        lAddr:'Dirección / unidad del inmueble', pAddr:'ej.: Apto 4B, Calle Mayor 120...', lTen:'Nombre del inquilino', pTen:'Tu nombre completo', lLand:'Propietario (opcional)', pLand:'Nombre del propietario',
-        s2:'2. Añadir foto o nota', lRoom:'Habitación / zona', lCond:'Estado', lPhoto:'Foto de constatación', camTap:'📷 Hacer foto', galTap:'🖼️ Subir desde la galería',
-        rmPhoto:'Eliminar foto', lNote:'Descripción / notas', pNote:'ej.: Rayón en la puerta del armario antes de la entrada...',
-        bAdd:'➕ Añadir al informe', s3:'3. Elementos documentados', empty:'Aún no hay elementos. ¡Empieza por la primera habitación!',
-        s4:'4. Firma del inquilino', bClr:'Borrar', sHint:'Firma con el dedo dentro del recuadro', bPdf:'📄 Guardar / imprimir informe (PDF)', del:'Eliminar 🗑️', cDel:'¿Eliminar este elemento?',
-        needIn:'Añade primero una foto o una nota.', needIt:'Añade al menos un elemento primero.', toast:'✅ Añadido al informe', none:'No especificado', tot:'Total', iss:'Defectos',
-        disc:'Generado localmente con SafeDeposit para documentar el estado del inmueble en la mudanza.',
-        rooms:{ living:'🛋️ Salón / sala de estar', kitchen:'🍳 Cocina', bedroom:'🛏️ Dormitorio', bathroom:'🚿 Baño', entrance:'🚪 Entrada / pasillo', balcony:'🌇 Balcón / terraza', appliances:'🔌 Electrodomésticos y aire', meters:'⚡ Medidores', other:'📌 Otro' },
-        conds:{ scratch:'Rayón leve', damaged:'Dañado / roto', dirty:'Sucio / mancha', missing:'Faltante', ok:'Buen estado' },
-        aboutIntro:'Documentación sencilla del estado del inmueble.',
-        aboutLink:'Acerca de la app y privacidad',
-        feedbackLink:'Enviar opinión / reportar problema',
-        aboutTitle:'Acerca de SafeDeposit',
-        aboutWhatLabel:'¿Qué es?',
-        aboutWhat:'Una herramienta web que ayuda al inquilino a documentar el estado del inmueble antes de entrar o después de salir mediante fotos, notas y firma, y luego exportar un informe PDF.',
-        aboutPrivacyLabel:'Privacidad',
-        aboutPrivacy1:'Las fotos, la firma y los datos se guardan y procesan en tu dispositivo en esta versión.',
-        aboutPrivacy2:'No se usa ningún servidor para guardar tus fotos o tu informe.',
-        aboutPrivacy3:'Puedes descargar una copia de seguridad JSON y restaurarla después. No compartas el archivo de copia.',
-        aboutNoticeLabel:'Aviso importante',
-        aboutNotice:'Esta herramienta es solo una ayuda de documentación. No es asesoría legal ni un informe de inspección certificado. El valor del informe depende de los datos que introduce el usuario.',
-        aboutVersionLabel:'Versión',
-        closeBtn:'Cerrar'
-      }
+    const dict={
+      ar:{subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين',pdfTitle:'تقرير توثيق استلام عقار',rid:'رقم التقرير:',pdate:'التاريخ:',privacy:'🔒 خصوصية 100%: صورك تبقى داخل هاتفك ولا تُرفع لأي خادم.',savedReports:'📁 التقارير المحفوظة',saveReport:'حفظ 💾',saveReportShort:'حفظ 💾',noSaved:'لا توجد تقارير محفوظة بعد.',openReport:'فتح',deleteReport:'مسح',confirmDeleteReport:'مسح هذا التقرير نهائياً؟',s1:'1. بيانات الشقة والأطراف',newReport:'تقرير جديد 🗑️',backup:'💾 نسخة احتياطية',restore:'📂 استرجاع',restored:'تم استرجاع مسودتك السابقة ↩️',cleared:'تم بدء تقرير جديد ✅',backupDone:'تم تنزيل النسخة الاحتياطية ✅',restoreDone:'تم استرجاع النسخة ✅',reportSaved:'تم حفظ التقرير ✅',badBackup:'ملف غير صالح',confirmRestore:'سيتم استبدال البيانات الحالية. متابعة؟',full:'المساحة ممتلئة',confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',lAddr:'عنوان الشقة / العقار',pAddr:'مثال: شقة 12، عمارة النور...',lTen:'اسم المستأجر',pTen:'اسمك الكامل',lLand:'اسم المالك (اختياري)',pLand:'اسم المالك',s2:'2. إضافة ملاحظة أو صورة',lRoom:'الغرفة / المكان',lCond:'الحالة',lPhoto:'صورة التوثيق',camTap:'📷 التقاط بالكاميرا',galTap:'🖼️ اختيار من المعرض',rmPhoto:'حذف الصورة',lNote:'وصف العيب أو الملاحظة',pNote:'مثال: خدش في باب المطبخ قبل الاستلام...',bAdd:'➕ إضافة إلى التقرير',s3:'3. العناصر الموثّقة',empty:'لم تضف أي ملاحظات بعد. ابدأ بأول غرفة!',s4:'4. توقيع المستأجر',bClr:'مسح',sHint:'وقّع بإصبعك داخل المربع أعلاه',bPdf:'📄 حفظ / طباعة (PDF)',del:'حذف 🗑️',cDel:'هل تريد حذف هذا العنصر؟',needIn:'يرجى إضافة صورة أو كتابة ملاحظة أولاً.',needIt:'أضف عنصراً واحداً على الأقل أولاً.',toast:'✅ تمت الإضافة للتقرير',none:'غير محدد',tot:'الإجمالي',iss:'عيوب/ملاحظات',disc:'تم إنشاء هذا التقرير محليًا عبر SafeDeposit لتوثيق حالة العقار عند الاستلام.',rooms:{living:'🛋️ الصالة',kitchen:'🍳 المطبخ',bedroom:'🛏️ غرفة النوم',bathroom:'🚿 الحمّام',entrance:'🚪 المدخل',balcony:'🌇 الشرفة',appliances:'🔌 الأجهزة والمكيفات',meters:'⚡ العدادات',other:'📌 أخرى'},conds:{scratch:'خدش بسيط',damaged:'تالف / مكسور',dirty:'متسخ / بقعة',missing:'مفقود',ok:'سليم'},aboutIntro:'توثيق بسيط لحالة العقار عند الاستلام والتسليم.',aboutLink:'عن التطبيق والخصوصية',feedbackLink:'ملاحظات / مشكلة',aboutTitle:'عن SafeDeposit',aboutWhatLabel:'ما هو؟',aboutWhat:'أداة ويب تساعد المستأجر على توثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.',aboutPrivacyLabel:'الخصوصية',aboutPrivacy1:'الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك / متصفحك في هذه النسخة.',aboutPrivacy2:'لا نستخدم خادمًا لحفظ صورك أو تقريرك.',aboutPrivacy3:'يمكنك تنزيل نسخة احتياطية JSON واسترجاعها لاحقًا. لا تشارك ملف النسخة الاحتياطية.',aboutNoticeLabel:'تنبيه مهم',aboutNotice:'هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.',aboutVersionLabel:'الإصدار',closeBtn:'إغلاق'},
+      en:{subtitle:'Move-in inspection to protect your deposit',pdfTitle:'Move-In Property Inspection Report',rid:'Report ID:',pdate:'Date:',privacy:'🔒 100% Private: photos stay on your device.',savedReports:'📁 Saved reports',saveReport:'Save 💾',saveReportShort:'Save 💾',noSaved:'No saved reports yet.',openReport:'Open',deleteReport:'Delete',confirmDeleteReport:'Delete this report forever?',s1:'1. Property & parties',newReport:'New report 🗑️',backup:'💾 Backup',restore:'📂 Restore',restored:'Previous draft restored ↩️',cleared:'New report started ✅',backupDone:'Backup downloaded ✅',restoreDone:'Backup restored ✅',reportSaved:'Report saved ✅',badBackup:'Invalid file',confirmRestore:'Current data will be replaced. Continue?',full:'Storage full',confirmNew:'This will permanently delete current data. Continue?',lAddr:'Property address / unit',pAddr:'e.g., Apt 4B, 120 Main St...',lTen:'Tenant name',pTen:'Your full name',lLand:'Landlord (optional)',pLand:'Landlord name',s2:'2. Add photo or note',lRoom:'Room / area',lCond:'Condition',lPhoto:'Evidence photo',camTap:'📷 Take photo',galTap:'🖼️ Upload from gallery',rmPhoto:'Remove photo',lNote:'Description / notes',pNote:'e.g., Scratch on cabinet door before move-in...',bAdd:'➕ Add to report',s3:'3. Documented items',empty:'No items yet. Start inspecting your first room!',s4:'4. Tenant signature',bClr:'Clear',sHint:'Sign with your finger inside the box above',bPdf:'📄 Save / print (PDF)',del:'Delete 🗑️',cDel:'Delete this item?',needIn:'Please add a photo or note first.',needIt:'Add at least one item first.',toast:'✅ Added to report',none:'Not specified',tot:'Total',iss:'Issues',disc:'Generated locally using SafeDeposit to document property condition upon move-in.',rooms:{living:'🛋️ Living room',kitchen:'🍳 Kitchen',bedroom:'🛏️ Bedroom',bathroom:'🚿 Bathroom',entrance:'🚪 Entrance',balcony:'🌇 Balcony',appliances:'🔌 Appliances & AC',meters:'⚡ Utility meters',other:'📌 Other'},conds:{scratch:'Minor scratch',damaged:'Damaged / broken',dirty:'Dirty / stain',missing:'Missing item',ok:'Good condition'},aboutIntro:'Simple move-in/out property documentation.',aboutLink:'About this app & privacy',feedbackLink:'Send feedback / report issue',aboutTitle:'About SafeDeposit',aboutWhatLabel:'What is it?',aboutWhat:'A web tool that helps tenants document property condition before move-in or after move-out using photos, notes and signature, then export a PDF report.',aboutPrivacyLabel:'Privacy',aboutPrivacy1:'Photos, signature and data are stored and processed on your device in this version.',aboutPrivacy2:'No server is used to store your photos or report.',aboutPrivacy3:'You can download a JSON backup and restore it later. Do not share the backup file.',aboutNoticeLabel:'Important notice',aboutNotice:'This tool is a documentation aid only, not legal advice or a certified inspection report. Report value depends on what the user enters.',aboutVersionLabel:'Version',closeBtn:'Close'},
+      fr:{subtitle:'État des lieux pour protéger votre dépôt',pdfTitle:'Rapport d’état des lieux d’entrée',rid:'N° de rapport :',pdate:'Date :',privacy:'🔒 100% privé : photos sur votre appareil.',savedReports:'📁 Rapports enregistrés',saveReport:'Enregistrer 💾',saveReportShort:'Enreg. 💾',noSaved:'Aucun rapport enregistré.',openReport:'Ouvrir',deleteReport:'Suppr.',confirmDeleteReport:'Supprimer définitivement ce rapport ?',s1:'1. Logement & parties',newReport:'Nouveau rapport 🗑️',backup:'💾 Sauvegarde',restore:'📂 Restaurer',restored:'Brouillon restauré ↩️',cleared:'Nouveau rapport ✅',backupDone:'Sauvegarde téléchargée ✅',restoreDone:'Sauvegarde restaurée ✅',reportSaved:'Rapport enregistré ✅',badBackup:'Fichier invalide',confirmRestore:'Les données actuelles seront remplacées. Continuer ?',full:'Espace plein',confirmNew:'Supprimer définitivement les données actuelles ?',lAddr:'Adresse du logement',pAddr:'ex. : Appt 4B, 12 rue des Lilas...',lTen:'Nom du locataire',pTen:'Votre nom complet',lLand:'Bailleur (facultatif)',pLand:'Nom du bailleur',s2:'2. Ajouter photo/note',lRoom:'Pièce / zone',lCond:'État',lPhoto:'Photo de constat',camTap:'📷 Prendre photo',galTap:'🖼️ Importer galerie',rmPhoto:'Supprimer photo',lNote:'Description / notes',pNote:'ex. : Rayure sur placard avant l’entrée...',bAdd:'➕ Ajouter au rapport',s3:'3. Éléments documentés',empty:'Aucun élément. Commencez par la première pièce !',s4:'4. Signature du locataire',bClr:'Effacer',sHint:'Signez avec votre doigt',bPdf:'📄 Enregistrer / imprimer (PDF)',del:'Suppr. 🗑️',cDel:'Supprimer cet élément ?',needIn:'Ajoutez d’abord une photo ou note.',needIt:'Ajoutez au moins un élément.',toast:'✅ Ajouté au rapport',none:'Non précisé',tot:'Total',iss:'Défauts',disc:'Généré localement avec SafeDeposit.',rooms:{living:'🛋️ Salon / séjour',kitchen:'🍳 Cuisine',bedroom:'🛏️ Chambre',bathroom:'🚿 Salle de bain',entrance:'🚪 Entrée',balcony:'🌇 Balcon',appliances:'🔌 Électroménager',meters:'⚡ Compteurs',other:'📌 Autre'},conds:{scratch:'Rayure légère',damaged:'Endommagé / cassé',dirty:'Sale / tache',missing:'Manquant',ok:'Bon état'},aboutIntro:'Documentation simple de l’état du logement.',aboutLink:'À propos & confidentialité',feedbackLink:'Envoyer un commentaire',aboutTitle:'À propos de SafeDeposit',aboutWhatLabel:'Qu’est-ce que c’est ?',aboutWhat:'Un outil web pour documenter l’état du logement via photos, notes et signature, puis exporter un PDF.',aboutPrivacyLabel:'Confidentialité',aboutPrivacy1:'Les photos et données restent sur votre appareil dans cette version.',aboutPrivacy2:'Aucun serveur n’est utilisé pour vos photos.',aboutPrivacy3:'Sauvegarde JSON possible. Ne partagez pas le fichier.',aboutNoticeLabel:'Avertissement important',aboutNotice:'Aide à la documentation uniquement, pas un avis juridique ni rapport certifié.',aboutVersionLabel:'Version',closeBtn:'Fermer'},
+      es:{subtitle:'Inspección para proteger tu depósito',pdfTitle:'Informe de inspección de entrada',rid:'N.º informe:',pdate:'Fecha:',privacy:'🔒 100% privado: fotos en tu dispositivo.',savedReports:'📁 Informes guardados',saveReport:'Guardar 💾',saveReportShort:'Guardar 💾',noSaved:'Aún no hay informes guardados.',openReport:'Abrir',deleteReport:'Borrar',confirmDeleteReport:'¿Borrar este informe para siempre?',s1:'1. Propiedad y partes',newReport:'Nuevo informe 🗑️',backup:'💾 Copia',restore:'📂 Restaurar',restored:'Borrador restaurado ↩️',cleared:'Nuevo informe ✅',backupDone:'Copia descargada ✅',restoreDone:'Copia restaurada ✅',reportSaved:'Informe guardado ✅',badBackup:'Archivo no válido',confirmRestore:'Se reemplazarán los datos actuales. ¿Continuar?',full:'Espacio lleno',confirmNew:'¿Borrar definitivamente los datos actuales?',lAddr:'Dirección / unidad',pAddr:'ej.: Apto 4B, Calle Mayor 120...',lTen:'Nombre del inquilino',pTen:'Tu nombre completo',lLand:'Propietario (opcional)',pLand:'Nombre del propietario',s2:'2. Añadir foto o nota',lRoom:'Habitación / zona',lCond:'Estado',lPhoto:'Foto de constatación',camTap:'📷 Hacer foto',galTap:'🖼️ Subir de la galería',rmPhoto:'Eliminar foto',lNote:'Descripción / notas',pNote:'ej.: Rayón en la puerta antes de la entrada...',bAdd:'➕ Añadir al informe',s3:'3. Elementos documentados',empty:'Aún no hay elementos. ¡Empieza por la primera habitación!',s4:'4. Firma del inquilino',bClr:'Borrar',sHint:'Firma con el dedo dentro del recuadro',bPdf:'📄 Guardar / imprimir (PDF)',del:'Eliminar 🗑️',cDel:'¿Eliminar este elemento?',needIn:'Añade primero una foto o nota.',needIt:'Añade al menos un elemento.',toast:'✅ Añadido al informe',none:'No especificado',tot:'Total',iss:'Defectos',disc:'Generado localmente con SafeDeposit.',rooms:{living:'🛋️ Salón',kitchen:'🍳 Cocina',bedroom:'🛏️ Dormitorio',bathroom:'🚿 Baño',entrance:'🚪 Entrada',balcony:'🌇 Balcón',appliances:'🔌 Electrodomésticos',meters:'⚡ Medidores',other:'📌 Otro'},conds:{scratch:'Rayón leve',damaged:'Dañado / roto',dirty:'Sucio / mancha',missing:'Faltante',ok:'Buen estado'},aboutIntro:'Documentación sencilla del estado del inmueble.',aboutLink:'Acerca de la app y privacidad',feedbackLink:'Enviar opinión',aboutTitle:'Acerca de SafeDeposit',aboutWhatLabel:'¿Qué es?',aboutWhat:'Herramienta web para documentar el estado del inmueble con fotos, notas y firma, y exportar un PDF.',aboutPrivacyLabel:'Privacidad',aboutPrivacy1:'Fotos y datos se guardan en tu dispositivo en esta versión.',aboutPrivacy2:'No se usa servidor para guardar tus fotos.',aboutPrivacy3:'Copia JSON disponible. No compartas el archivo.',aboutNoticeLabel:'Aviso importante',aboutNotice:'Solo ayuda de documentación, no asesoría legal ni informe certificado.',aboutVersionLabel:'Versión',closeBtn:'Cerrar'}
     };
 
-    const t = k => dict[lang][k];
-    const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const now = () => { const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-    const val = id => document.getElementById(id).value;
+    const t=k=>dict[lang][k];
+    const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;};
+    const val=id=>document.getElementById(id).value;
+    function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400);}
+    function setLang(v){lang=dict[v]?v:'ar';applyLang();saveSoon();}
+    function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(saveDraft,400);}
 
-    function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2400); }
-    function setLang(v) { lang = dict[v] ? v : 'ar'; applyLang(); saveSoon(); }
-    function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400); }
+    function sigIsDrawn(){const cv=document.getElementById('sigCanvas');const b=document.createElement('canvas');b.width=cv.width;b.height=cv.height;return cv.toDataURL()!==b.toDataURL();}
+    function getSig(){const cv=document.getElementById('sigCanvas');return sigIsDrawn()?cv.toDataURL('image/png'):null;}
+    function clearSig(){const cv=document.getElementById('sigCanvas');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);}
+    function setSig(data){clearSig();if(!data)return;const img=new Image();img.onload=()=>{const cv=document.getElementById('sigCanvas');cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);};img.src=data;}
 
-    function applyLang() {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langSelect').value = lang;
-      document.querySelectorAll('[data-i18n]').forEach(e => { const v = t(e.dataset.i18n); if (v) e.textContent = v; });
-      document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
-      const sr = document.getElementById('selRoom'), sc = document.getElementById('selCond');
-      const vr = sr.value || 'living', vc = sc.value || 'scratch';
-      sr.innerHTML = Object.entries(t('rooms')).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
-      sc.innerHTML = Object.entries(t('conds')).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
-      sr.value = vr; sc.value = vc;
-      render();
+    function buildObject(includeMeta){
+      return {app:'safedeposit',version:2,lang,id:currentReportId||('R'+Date.now()),savedAt:Date.now(),addr:val('inpAddr'),ten:val('inpTen'),land:val('inpLand'),note:val('inpNote'),items:JSON.parse(JSON.stringify(items)),photoData,sig:getSig()};
     }
-
-    function sigIsDrawn() {
-      const cv = document.getElementById('sigCanvas');
-      const blank = document.createElement('canvas');
-      blank.width = cv.width; blank.height = cv.height;
-      return cv.toDataURL() !== blank.toDataURL();
-    }
-    function buildDraft() {
-      const cv = document.getElementById('sigCanvas');
-      const drawn = sigIsDrawn();
-      return { app:'safedeposit', version:1, lang, addr:val('inpAddr'), ten:val('inpTen'), land:val('inpLand'), note:val('inpNote'), items, photoData, sig: drawn ? cv.toDataURL('image/png') : null };
-    }
-    function applyDraftObject(d) {
-      lang = dict[d.lang] ? d.lang : 'ar';
-      items = Array.isArray(d.items) ? d.items : [];
-      photoData = d.photoData || null;
+    function applyObject(d){
+      currentReportId=d.id||null;
+      lang=dict[d.lang]?d.lang:'ar';
+      items=Array.isArray(d.items)?d.items:[];
+      photoData=d.photoData||null;
       applyLang();
-      document.getElementById('inpAddr').value = d.addr || '';
-      document.getElementById('inpTen').value = d.ten || '';
-      document.getElementById('inpLand').value = d.land || '';
-      document.getElementById('inpNote').value = d.note || '';
-      if (photoData) { document.getElementById('prevImg').src = photoData; document.getElementById('prevWrap').style.display='block'; } else { document.getElementById('prevWrap').style.display='none'; }
-      clearSig();
-      if (d.sig) {
-        const img = new Image();
-        img.onload = function(){ const cv=document.getElementById('sigCanvas'); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); };
-        img.src = d.sig;
-      }
-      saveDraft();
+      document.getElementById('inpAddr').value=d.addr||'';
+      document.getElementById('inpTen').value=d.ten||'';
+      document.getElementById('inpLand').value=d.land||'';
+      document.getElementById('inpNote').value=d.note||'';
+      if(photoData){document.getElementById('prevImg').src=photoData;document.getElementById('prevWrap').style.display='block';}else{document.getElementById('prevWrap').style.display='none';}
+      setSig(d.sig||null);
+      render();renderReports();
     }
-    function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(buildDraft())); } catch(e) { toast(t('full')); } }
-    function restoreDraft() {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if (!raw) return;
-      try {
-        const d = JSON.parse(raw);
-        applyDraftObject(d);
-        if ((d.items && d.items.length) || d.addr) toast(t('restored'));
-      } catch (e) { localStorage.removeItem(DRAFT_KEY); }
+    function saveDraft(){try{localStorage.setItem(CURRENT_KEY,JSON.stringify(buildObject(false)));}catch(e){toast(t('full'));}}
+    function restoreDraft(){const raw=localStorage.getItem(CURRENT_KEY);if(!raw)return;try{const d=JSON.parse(raw);applyObject(d);if((d.items&&d.items.length)||d.addr)toast(t('restored'));}catch(e){localStorage.removeItem(CURRENT_KEY);}}
+    function readReports(){try{return JSON.parse(localStorage.getItem(REPORTS_KEY)||'[]');}catch(e){return [];}}
+    function writeReports(list){localStorage.setItem(REPORTS_KEY,JSON.stringify(list));}
+    function saveReport(){
+      if(!items.length && !val('inpAddr').trim()) return alert(t('needIt'));
+      const obj=buildObject(true);
+      if(!currentReportId) currentReportId=obj.id; else obj.id=currentReportId;
+      let list=readReports();
+      const idx=list.findIndex(r=>r.id===obj.id);
+      if(idx>=0) list[idx]=obj; else list.unshift(obj);
+      try{writeReports(list);}catch(e){toast(t('full'));return;}
+      saveDraft();renderReports();toast(t('reportSaved'));
     }
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(buildDraft())], { type:'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'safedeposit-backup.json';
-      document.body.appendChild(a);
-      a.click(); a.remove(); URL.revokeObjectURL(a.href);
-      toast(t('backupDone'));
+    function openReport(id){const r=readReports().find(x=>x.id===id);if(!r)return;applyObject(r);saveDraft();window.scrollTo({top:0,behavior:'smooth'});}
+    function deleteReport(id){if(!confirm(t('confirmDeleteReport')))return;let list=readReports().filter(x=>x.id!==id);writeReports(list);if(currentReportId===id)currentReportId=null;renderReports();}
+    function renderReports(){
+      const el=document.getElementById('reportsList');
+      const list=readReports();
+      if(!list.length){el.innerHTML=`<div class="empty" style="padding:10px">${esc(t('noSaved'))}</div>`;return;}
+      el.innerHTML=list.map(r=>{
+        const title=(r.addr||t('none')).trim();
+        const meta=`${new Date(r.savedAt||Date.now()).toLocaleDateString()} · ${(r.items||[]).length} item(s)`;
+        return `<div class="report-row"><div><div class="report-title">${esc(title)}</div><div class="report-meta">${esc(meta)}</div></div><div class="report-actions"><button class="btn-s" onclick="openReport('${esc(r.id)}')">${esc(t('openReport'))}</button><button class="btn-s" style="color:var(--err)" onclick="deleteReport('${esc(r.id)}')">${esc(t('deleteReport'))}</button></div></div>`;
+      }).join('');
     }
-    function importBackup(file) {
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const d = JSON.parse(ev.target.result);
-          if (!d || !Array.isArray(d.items)) throw new Error('bad');
-          if (!confirm(t('confirmRestore'))) return;
-          applyDraftObject(d);
-          toast(t('restoreDone'));
-        } catch (e) { alert(t('badBackup')); }
-      };
-      r.readAsText(file);
-    }
-    document.getElementById('backupInput').addEventListener('change', e => { importBackup(e.target.files[0]); e.target.value=''; });
+    function exportBackup(){const blob=new Blob([JSON.stringify({current:buildObject(false),reports:readReports()})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='safedeposit-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(a.href);toast(t('backupDone'));}
+    function importBackup(file){if(!file)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!confirm(t('confirmRestore')))return;if(Array.isArray(d.reports))writeReports(d.reports);if(d.current)applyObject(d.current);else if(d.items)applyObject(d);renderReports();toast(t('restoreDone'));}catch(e){alert(t('badBackup'));}};r.readAsText(file);}
+    document.getElementById('backupInput').addEventListener('change',e=>{importBackup(e.target.files[0]);e.target.value='';});
+    function newReport(){if(!confirm(t('confirmNew')))return;localStorage.removeItem(CURRENT_KEY);currentReportId=null;document.getElementById('inpAddr').value='';document.getElementById('inpTen').value='';document.getElementById('inpLand').value='';document.getElementById('inpNote').value='';items=[];photoData=null;clearPhoto();clearSig();render();}
 
-    function newReport() {
-      if (!confirm(t('confirmNew'))) return;
-      localStorage.removeItem(DRAFT_KEY);
-      document.getElementById('inpAddr').value=''; document.getElementById('inpTen').value=''; document.getElementById('inpLand').value=''; document.getElementById('inpNote').value='';
-      items=[]; photoData=null; clearPhoto(); clearSig(); render(); toast(t('cleared'));
+    function applyLang(){
+      document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+      document.getElementById('langSelect').value=lang;
+      document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t(e.dataset.i18n);if(v)e.textContent=v;});
+      document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+      const sr=document.getElementById('selRoom'),sc=document.getElementById('selCond');const vr=sr.value||'living',vc=sc.value||'scratch';
+      sr.innerHTML=Object.entries(t('rooms')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+      sc.innerHTML=Object.entries(t('conds')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+      sr.value=vr;sc.value=vc;render();renderReports();
     }
-    function receivePhoto(file) {
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const k = Math.min(1000/img.width, 1000/img.height, 1);
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
-          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-          photoData = c.toDataURL('image/jpeg', 0.72);
-          document.getElementById('prevImg').src = photoData;
-          document.getElementById('prevWrap').style.display='block';
-          saveSoon();
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(file);
-    }
-    document.getElementById('camInput').addEventListener('change', e => receivePhoto(e.target.files[0]));
-    document.getElementById('galInput').addEventListener('change', e => receivePhoto(e.target.files[0]));
+    document.getElementById('langSelect').addEventListener('change',e=>setLang(e.target.value));
 
-    function clearPhoto() {
-      photoData = null;
-      document.getElementById('camInput').value=''; document.getElementById('galInput').value='';
-      document.getElementById('prevWrap').style.display='none';
-    }
-    function addItem() {
-      const note = document.getElementById('inpNote').value.trim();
-      if (!photoData && !note) return alert(t('needIn'));
-      items.push({ id: Date.now()+Math.floor(Math.random()*999), room: document.getElementById('selRoom').value, cond: document.getElementById('selCond').value, note, photo: photoData, time: now() });
-      document.getElementById('inpNote').value='';
-      clearPhoto(); render(); toast(t('toast')); saveSoon();
-    }
-    function delItem(id) {
-      if (!confirm(t('cDel'))) return;
-      items = items.filter(x => x.id !== id); render(); saveSoon();
-    }
-    function render() {
-      document.getElementById('cnt').textContent = items.length;
-      const el = document.getElementById('list');
-      if (!items.length) { el.innerHTML = `<div class="empty">${esc(t('empty'))}</div>`; return; }
-      el.innerHTML = items.map((x,i) => `
-        <div class="item">
-          <div class="itop"><span class="iroom">#${i+1} ${esc(t('rooms')[x.room])}</span><span class="tag tag-${x.cond}">${esc(t('conds')[x.cond])}</span></div>
-          ${x.photo ? `<img class="iimg" src="${x.photo}" alt="Photo" />` : ''}
-          ${x.note ? `<div class="inote">${esc(x.note)}</div>` : ''}
-          <div class="ifoot"><span>🕒 ${esc(x.time)}</span><button type="button" class="del no-print" onclick="delItem(${x.id})">${esc(t('del'))}</button></div>
-        </div>`).join('');
-    }
+    function receivePhoto(file){if(!file)return;const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const k=Math.min(1000/img.width,1000/img.height,1);const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',0.72);document.getElementById('prevImg').src=photoData;document.getElementById('prevWrap').style.display='block';saveSoon();};img.src=ev.target.result;};r.readAsDataURL(file);}
+    document.getElementById('camInput').addEventListener('change',e=>receivePhoto(e.target.files[0]));
+    document.getElementById('galInput').addEventListener('change',e=>receivePhoto(e.target.files[0]));
+    function clearPhoto(){photoData=null;document.getElementById('camInput').value='';document.getElementById('galInput').value='';document.getElementById('prevWrap').style.display='none';}
+    function addItem(){const note=document.getElementById('inpNote').value.trim();if(!photoData&&!note)return alert(t('needIn'));items.push({id:Date.now()+Math.floor(Math.random()*999),room:document.getElementById('selRoom').value,cond:document.getElementById('selCond').value,note,photo:photoData,time:now()});document.getElementById('inpNote').value='';clearPhoto();render();toast(t('toast'));saveSoon();}
+    function delItem(id){if(!confirm(t('cDel')))return;items=items.filter(x=>x.id!==id);render();saveSoon();}
+    function render(){document.getElementById('cnt').textContent=items.length;const el=document.getElementById('list');if(!items.length){el.innerHTML=`<div class="empty">${esc(t('empty'))}</div>`;return;}el.innerHTML=items.map((x,i)=>`<div class="item"><div class="itop"><span class="iroom">#${i+1} ${esc(t('rooms')[x.room])}</span><span class="tag tag-${x.cond}">${esc(t('conds')[x.cond])}</span></div>${x.photo?`<img class="iimg" src="${x.photo}" alt="Photo" />`:''}${x.note?`<div class="inote">${esc(x.note)}</div>`:''}<div class="ifoot"><span>🕒 ${esc(x.time)}</span><button type="button" class="del no-print" onclick="delItem(${x.id})">${esc(t('del'))}</button></div></div>`).join('');}
 
-    document.getElementById('langSelect').addEventListener('change', e => setLang(e.target.value));
+    const cv=document.getElementById('sigCanvas'),cx=cv.getContext('2d');cx.lineWidth=3;cx.lineCap='round';cx.strokeStyle='#0f172a';let draw=false;
+    const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*(cv.width/r.width),y:(e.clientY-r.top)*(cv.height/r.height)};};
+    cv.addEventListener('pointerdown',e=>{e.preventDefault();draw=true;cv.setPointerCapture(e.pointerId);const p=pos(e);cx.beginPath();cx.moveTo(p.x,p.y);});
+    cv.addEventListener('pointermove',e=>{if(!draw)return;e.preventDefault();const p=pos(e);cx.lineTo(p.x,p.y);cx.stroke();});
+    cv.addEventListener('pointerup',()=>{draw=false;saveSoon();});cv.addEventListener('pointercancel',()=>{draw=false;saveSoon();});
 
-    const cv = document.getElementById('sigCanvas'), cx = cv.getContext('2d');
-    cx.lineWidth=3; cx.lineCap='round'; cx.strokeStyle='#0f172a';
-    let draw=false;
-    const pos = e => { const r=cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) }; };
-    cv.addEventListener('pointerdown', e => { e.preventDefault(); draw=true; cv.setPointerCapture(e.pointerId); const p=pos(e); cx.beginPath(); cx.moveTo(p.x,p.y); });
-    cv.addEventListener('pointermove', e => { if(!draw) return; e.preventDefault(); const p=pos(e); cx.lineTo(p.x,p.y); cx.stroke(); });
-    cv.addEventListener('pointerup', () => { draw=false; saveSoon(); });
-    cv.addEventListener('pointercancel', () => { draw=false; saveSoon(); });
-    function clearSig(){ cx.clearRect(0,0,cv.width,cv.height); }
+    function openAbout(){document.getElementById('aboutModal').style.display='flex';}
+    function closeAbout(){document.getElementById('aboutModal').style.display='none';}
+    document.getElementById('aboutModal').addEventListener('click',e=>{if(e.target.id==='aboutModal')closeAbout();});
 
-    function openAbout(){ document.getElementById('aboutModal').style.display='flex'; }
-    function closeAbout(){ document.getElementById('aboutModal').style.display='none'; }
-    document.getElementById('aboutModal').addEventListener('click', e => { if (e.target.id === 'aboutModal') closeAbout(); });
+    function makePDF(){if(!items.length)return alert(t('needIt'));const addr=val('inpAddr').trim()||t('none');const ten=val('inpTen').trim()||t('none');const land=val('inpLand').trim()||t('none');const iss=items.filter(x=>x.cond!=='ok').length;document.getElementById('pRid').textContent=rid;document.getElementById('pDate').textContent=now();document.getElementById('pMeta').innerHTML=`<div><strong>${esc(t('lAddr'))}:</strong> ${esc(addr)}</div><div><strong>${esc(t('lTen'))}:</strong> ${esc(ten)}</div><div><strong>${esc(t('lLand'))}:</strong> ${esc(land)}</div><div><strong>${esc(t('tot'))}:</strong> ${items.length} | <strong>${esc(t('iss'))}:</strong> ${iss}</div>`;const sw=document.getElementById('pSigW');if(sigIsDrawn()){document.getElementById('pSigI').src=cv.toDataURL('image/png');sw.style.display='block';}else{sw.style.display='none';}window.print();}
 
-    function makePDF() {
-      if (!items.length) return alert(t('needIt'));
-      const addr = val('inpAddr').trim() || t('none');
-      const ten = val('inpTen').trim() || t('none');
-      const land = val('inpLand').trim() || t('none');
-      const iss = items.filter(x => x.cond !== 'ok').length;
-      document.getElementById('pRid').textContent = rid;
-      document.getElementById('pDate').textContent = now();
-      document.getElementById('pMeta').innerHTML = `
-        <div><strong>${esc(t('lAddr'))}:</strong> ${esc(addr)}</div>
-        <div><strong>${esc(t('lTen'))}:</strong> ${esc(ten)}</div>
-        <div><strong>${esc(t('lLand'))}:</strong> ${esc(land)}</div>
-        <div><strong>${esc(t('tot'))}:</strong> ${items.length} | <strong>${esc(t('iss'))}:</strong> ${iss}</div>`;
-      const sw = document.getElementById('pSigW');
-      if (sigIsDrawn()) { document.getElementById('pSigI').src = cv.toDataURL('image/png'); sw.style.display='block'; } else { sw.style.display='none'; }
-      window.print();
-    }
-
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
     applyLang();
     restoreDraft();
+    renderReports();
   </script>
 </body>
 </html>
