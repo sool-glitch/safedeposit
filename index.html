@@ -13,7 +13,8 @@
     .hin { max-width:720px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
     header h1 { font-size:1.15rem; font-weight:800; }
     header p { font-size:.76rem; opacity:.92; }
-    .lbtn { background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.45); padding:6px 12px; border-radius:999px; font-size:.84rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .lsel { background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.45); padding:6px 10px; border-radius:999px; font-size:.84rem; font-weight:700; max-width:125px; }
+    .lsel option { color:#0f172a; background:#fff; }
     main { max-width:720px; margin:14px auto; padding:0 12px; }
     .pill { background:#ccfbf1; color:var(--pd); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; font-size:.82rem; font-weight:600; text-align:center; margin-bottom:14px; }
     .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
@@ -91,7 +92,12 @@
         <h1>🛡️ SafeDeposit</h1>
         <p data-i18n="subtitle"></p>
       </div>
-      <button class="lbtn" id="langToggle" onclick="toggleLang()"></button>
+      <select id="langSelect" class="lsel" onchange="setLang(this.value)" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
     </div>
   </header>
 
@@ -192,30 +198,29 @@
     </section>
 
     <section class="about-box no-print">
-      <div><strong>🛡️ SafeDeposit</strong> — توثيق بسيط لحالة العقار عند الاستلام والتسليم.</div>
+      <div><strong>🛡️ SafeDeposit</strong> — توثيق بسيط لحالة العقار عند الاستلام والتسليم.<br><span lang="en">Move-in/out property documentation.</span></div>
       <div style="margin-top:6px;">
-        <a href="#" onclick="openAbout(); return false;">عن التطبيق والخصوصية</a>
+        <a href="#" onclick="openAbout(); return false;">عن التطبيق والخصوصية / About &amp; Privacy</a>
         ·
-        <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener">إرسال ملاحظات / مشكلة</a>
+        <a href="https://github.com/sool-glitch/safedeposit/issues" target="_blank" rel="noopener">ملاحظات / Feedback</a>
       </div>
     </section>
   </main>
 
   <div class="about-modal" id="aboutModal" role="dialog" aria-modal="true" aria-label="About SafeDeposit">
     <div class="about-card">
-      <h2>عن SafeDeposit</h2>
-      <p><strong>ما هو؟</strong><br>أداة ويب تساعد المستأجر على توثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.</p>
-      <p><strong>الخصوصية</strong></p>
+      <h2>عن SafeDeposit / About SafeDeposit</h2>
+      <p><strong>ما هو؟ / What is it?</strong><br>أداة ويب لتوثيق حالة الشقة قبل الاستلام أو بعد المغادرة عبر الصور والملاحظات والتوقيع، ثم تصدير تقرير PDF.<br><span lang="en">A web tool to document property condition with photos, notes and signature, then export a PDF report.</span></p>
+      <p><strong>الخصوصية / Privacy</strong></p>
       <ul>
-        <li>الصور والتوقيع والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.</li>
-        <li>لا نستخدم خادمًا لحفظ صورك أو تقريرك.</li>
-        <li>يمكنك تنزيل نسخة احتياطية (JSON) واسترجاعها في أي وقت.</li>
-        <li>ملف النسخة الاحتياطية يحتوي بياناتك؛ لا تشاركه مع أي شخص.</li>
+        <li>الصور والبيانات تُحفظ وتعالج داخل هاتفك/متصفحك في هذه النسخة.<br><span lang="en">Photos and data are stored and processed on your device in this version.</span></li>
+        <li>لا نستخدم خادمًا لحفظ صورك أو تقريرك.<br><span lang="en">No server is used to store your photos or report.</span></li>
+        <li>يمكنك تنزيل نسخة احتياطية JSON واسترجاعها لاحقًا. لا تشارك ملف النسخة الاحتياطية.<br><span lang="en">You can download a JSON backup. Do not share the backup file.</span></li>
       </ul>
-      <p><strong>تنبيه مهم</strong></p>
-      <p>هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد من خبير أو بديلًا عن عقد الإيجار أو استشارة محامٍ. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.</p>
-      <p><strong>الإصدار</strong><br>SafeDeposit v1.3</p>
-      <button class="btn btn-p close-about" onclick="closeAbout()">إغلاق</button>
+      <p><strong>تنبيه مهم / Important notice</strong></p>
+      <p>هذه الأداة أداة توثيق مساعدة فقط، ولا تُعد رأيًا قانونيًا أو تقرير فحص معتمد. قيمة التقرير تعتمد على دقة ما يُدخله المستخدم.<br><span lang="en">This is a documentation aid only, not legal advice or certified inspection. Report value depends on user input.</span></p>
+      <p><strong>الإصدار / Version</strong><br>SafeDeposit v1.4</p>
+      <button class="btn btn-p close-about" onclick="closeAbout()">إغلاق / Close</button>
     </div>
   </div>
 
@@ -231,54 +236,72 @@
 
     const dict = {
       ar: {
-        lBtn:'English 🌐', subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين', pdfTitle:'تقرير توثيق استلام عقار',
+        subtitle:'توثيق استلام الشقة لحماية مبلغ التأمين', pdfTitle:'تقرير توثيق استلام عقار',
         rid:'رقم التقرير:', pdate:'التاريخ:', privacy:'🔒 خصوصية 100%: صورك تبقى داخل هاتفك ولا تُرفع لأي خادم.',
-        s1:'1. بيانات الشقة والأطراف',
-        newReport:'تقرير جديد 🗑️', backup:'💾 نسخة احتياطية', restore:'📂 استرجاع',
-        restored:'تم استرجاع مسودتك السابقة ↩️', cleared:'تم بدء تقرير جديد ✅',
-        backupDone:'تم تنزيل النسخة الاحتياطية ✅', restoreDone:'تم استرجاع النسخة ✅',
-        badBackup:'ملف غير صالح — استخدم ملف JSON من SafeDeposit',
-        confirmRestore:'سيتم استبدال البيانات الحالية بهذه النسخة. متابعة؟',
-        full:'المساحة ممتلئة — صدّر PDF ثم اضغط “تقرير جديد”',
-        confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',
-        lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...',
-        lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
-        s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة',
-        lPhoto:'صورة التوثيق', camTap:'📷 التقاط بالكاميرا', galTap:'🖼️ اختيار من المعرض',
+        s1:'1. بيانات الشقة والأطراف', newReport:'تقرير جديد 🗑️', backup:'💾 نسخة احتياطية', restore:'📂 استرجاع',
+        restored:'تم استرجاع مسودتك السابقة ↩️', cleared:'تم بدء تقرير جديد ✅', backupDone:'تم تنزيل النسخة الاحتياطية ✅', restoreDone:'تم استرجاع النسخة ✅',
+        badBackup:'ملف غير صالح — استخدم ملف JSON من SafeDeposit', confirmRestore:'سيتم استبدال البيانات الحالية بهذه النسخة. متابعة؟',
+        full:'المساحة ممتلئة — صدّر PDF ثم اضغط “تقرير جديد”', confirmNew:'سيتم مسح كل البيانات الحالية نهائياً. هل أنت متأكد؟',
+        lAddr:'عنوان الشقة / العقار', pAddr:'مثال: شقة 12، عمارة النور...', lTen:'اسم المستأجر', pTen:'اسمك الكامل', lLand:'اسم المالك (اختياري)', pLand:'اسم المالك',
+        s2:'2. إضافة ملاحظة أو صورة', lRoom:'الغرفة / المكان', lCond:'الحالة', lPhoto:'صورة التوثيق', camTap:'📷 التقاط بالكاميرا', galTap:'🖼️ اختيار من المعرض',
         rmPhoto:'حذف الصورة', lNote:'وصف العيب أو الملاحظة', pNote:'مثال: خدش في باب المطبخ قبل الاستلام...',
         bAdd:'➕ إضافة إلى التقرير', s3:'3. العناصر الموثّقة', empty:'لم تضف أي ملاحظات بعد. ابدأ بأول غرفة!',
-        s4:'4. توقيع المستأجر', bClr:'مسح', sHint:'وقّع بإصبعك داخل المربع أعلاه',
-        bPdf:'📄 حفظ / طباعة التقرير (PDF)', del:'حذف 🗑️', cDel:'هل تريد حذف هذا العنصر؟',
-        needIn:'يرجى إضافة صورة أو كتابة ملاحظة أولاً.', needIt:'أضف عنصراً واحداً على الأقل أولاً.',
-        toast:'✅ تمت الإضافة للتقرير', none:'غير محدد', tot:'الإجمالي', iss:'عيوب/ملاحظات',
+        s4:'4. توقيع المستأجر', bClr:'مسح', sHint:'وقّع بإصبعك داخل المربع أعلاه', bPdf:'📄 حفظ / طباعة التقرير (PDF)', del:'حذف 🗑️', cDel:'هل تريد حذف هذا العنصر؟',
+        needIn:'يرجى إضافة صورة أو كتابة ملاحظة أولاً.', needIt:'أضف عنصراً واحداً على الأقل أولاً.', toast:'✅ تمت الإضافة للتقرير', none:'غير محدد', tot:'الإجمالي', iss:'عيوب/ملاحظات',
         disc:'تم إنشاء هذا التقرير محلياً عبر SafeDeposit لتوثيق حالة العقار عند الاستلام.',
         rooms:{ living:'🛋️ الصالة', kitchen:'🍳 المطبخ', bedroom:'🛏️ غرفة النوم', bathroom:'🚿 الحمّام', entrance:'🚪 المدخل', balcony:'🌇 الشرفة', appliances:'🔌 الأجهزة والمكيفات', meters:'⚡ العدادات', other:'📌 أخرى' },
         conds:{ scratch:'خدش بسيط', damaged:'تالف / مكسور', dirty:'متسخ / بقعة', missing:'مفقود', ok:'سليم' }
       },
       en: {
-        lBtn:'العربية 🌐', subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
+        subtitle:'Move-in inspection to protect your deposit', pdfTitle:'Move-In Property Inspection Report',
         rid:'Report ID:', pdate:'Date:', privacy:'🔒 100% Private: Photos stay on your device & are never uploaded.',
-        s1:'1. Property & Parties',
-        newReport:'New report 🗑️', backup:'💾 Backup', restore:'📂 Restore',
-        restored:'Previous draft restored ↩️', cleared:'New report started ✅',
-        backupDone:'Backup downloaded ✅', restoreDone:'Backup restored ✅',
-        badBackup:'Invalid file — please use a SafeDeposit JSON backup',
-        confirmRestore:'Current data will be replaced by this backup. Continue?',
-        full:'Storage full — export PDF then tap “New report”',
-        confirmNew:'This will permanently delete current data. Continue?',
-        lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...',
-        lTen:'Tenant Name', pTen:'Your full name', lLand:'Landlord (Optional)', pLand:'Landlord name',
-        s2:'2. Add Photo or Note', lRoom:'Room / Area', lCond:'Condition',
-        lPhoto:'Evidence Photo', camTap:'📷 Take Photo', galTap:'🖼️ Upload from Gallery',
+        s1:'1. Property & Parties', newReport:'New report 🗑️', backup:'💾 Backup', restore:'📂 Restore',
+        restored:'Previous draft restored ↩️', cleared:'New report started ✅', backupDone:'Backup downloaded ✅', restoreDone:'Backup restored ✅',
+        badBackup:'Invalid file — please use a SafeDeposit JSON backup', confirmRestore:'Current data will be replaced by this backup. Continue?',
+        full:'Storage full — export PDF then tap “New report”', confirmNew:'This will permanently delete current data. Continue?',
+        lAddr:'Property Address / Unit', pAddr:'e.g., Apt 4B, 120 Main St...', lTen:'Tenant Name', pTen:'Your full name', lLand:'Landlord (Optional)', pLand:'Landlord name',
+        s2:'2. Add Photo or Note', lRoom:'Room / Area', lCond:'Condition', lPhoto:'Evidence Photo', camTap:'📷 Take Photo', galTap:'🖼️ Upload from Gallery',
         rmPhoto:'Remove Photo', lNote:'Description / Notes', pNote:'e.g., Scratch on kitchen cabinet door before move-in...',
         bAdd:'➕ Add to Report', s3:'3. Documented Items', empty:'No items yet. Start inspecting your first room!',
-        s4:'4. Tenant Signature', bClr:'Clear', sHint:'Sign with your finger inside the box above',
-        bPdf:'📄 Save / Print PDF Report', del:'Delete 🗑️', cDel:'Delete this item?',
-        needIn:'Please add a photo or note first.', needIt:'Please add at least one item first.',
-        toast:'✅ Added to report', none:'Not specified', tot:'Total', iss:'Issues',
+        s4:'4. Tenant Signature', bClr:'Clear', sHint:'Sign with your finger inside the box above', bPdf:'📄 Save / Print PDF Report', del:'Delete 🗑️', cDel:'Delete this item?',
+        needIn:'Please add a photo or note first.', needIt:'Please add at least one item first.', toast:'✅ Added to report', none:'Not specified', tot:'Total', iss:'Issues',
         disc:'Generated locally using SafeDeposit to document property condition upon move-in.',
         rooms:{ living:'🛋️ Living Room', kitchen:'🍳 Kitchen', bedroom:'🛏️ Bedroom', bathroom:'🚿 Bathroom', entrance:'🚪 Entrance', balcony:'🌇 Balcony', appliances:'🔌 Appliances & AC', meters:'⚡ Utility Meters', other:'📌 Other' },
         conds:{ scratch:'Minor Scratch', damaged:'Damaged / Broken', dirty:'Dirty / Stain', missing:'Missing Item', ok:'Good Condition' }
+      },
+      fr: {
+        subtitle:'État des lieux d’entrée pour protéger votre dépôt de garantie', pdfTitle:'Rapport d’état des lieux d’entrée',
+        rid:'N° de rapport :', pdate:'Date :', privacy:'🔒 100% privé : vos photos restent sur votre appareil et ne sont jamais téléversées.',
+        s1:'1. Logement & parties', newReport:'Nouveau rapport 🗑️', backup:'💾 Sauvegarde', restore:'📂 Restaurer',
+        restored:'Votre brouillon précédent a été restauré ↩️', cleared:'Nouveau rapport démarré ✅', backupDone:'Sauvegarde téléchargée ✅', restoreDone:'Sauvegarde restaurée ✅',
+        badBackup:'Fichier invalide — utilisez une sauvegarde JSON SafeDeposit', confirmRestore:'Les données actuelles seront remplacées par cette sauvegarde. Continuer ?',
+        full:'Espace plein — exportez le PDF puis touchez « Nouveau rapport »', confirmNew:'Toutes les données seront supprimées définitivement. Continuer ?',
+        lAddr:'Adresse du logement / appartement', pAddr:'ex. : Appt 4B, 12 rue des Lilas...', lTen:'Nom du locataire', pTen:'Votre nom complet', lLand:'Bailleur (facultatif)', pLand:'Nom du bailleur',
+        s2:'2. Ajouter une photo ou une note', lRoom:'Pièce / zone', lCond:'État', lPhoto:'Photo de constat', camTap:'📷 Prendre une photo', galTap:'🖼️ Importer depuis la galerie',
+        rmPhoto:'Supprimer la photo', lNote:'Description / notes', pNote:'ex. : Rayure sur la porte du placard avant l’entrée...',
+        bAdd:'➕ Ajouter au rapport', s3:'3. Éléments documentés', empty:'Aucun élément pour l’instant. Commencez par la première pièce !',
+        s4:'4. Signature du locataire', bClr:'Effacer', sHint:'Signez avec votre doigt dans le cadre ci-dessus', bPdf:'📄 Enregistrer / Imprimer le rapport (PDF)', del:'Supprimer 🗑️', cDel:'Supprimer cet élément ?',
+        needIn:'Veuillez d’abord ajouter une photo ou une note.', needIt:'Ajoutez au moins un élément d’abord.', toast:'✅ Ajouté au rapport', none:'Non précisé', tot:'Total', iss:'Défauts',
+        disc:'Généré localement avec SafeDeposit pour documenter l’état du logement à l’entrée.',
+        rooms:{ living:'🛋️ Salon / séjour', kitchen:'🍳 Cuisine', bedroom:'🛏️ Chambre', bathroom:'🚿 Salle de bain', entrance:'🚪 Entrée / couloir', balcony:'🌇 Balcon / terrasse', appliances:'🔌 Électroménager & clim.', meters:'⚡ Compteurs', other:'📌 Autre' },
+        conds:{ scratch:'Rayure légère', damaged:'Endommagé / cassé', dirty:'Sale / tache', missing:'Manquant', ok:'Bon état' }
+      },
+      es: {
+        subtitle:'Inspección de entrada para proteger tu depósito', pdfTitle:'Informe de inspección de entrada',
+        rid:'N.º de informe:', pdate:'Fecha:', privacy:'🔒 100% privado: tus fotos permanecen en tu dispositivo y nunca se suben a ningún servidor.',
+        s1:'1. Propiedad y partes', newReport:'Nuevo informe 🗑️', backup:'💾 Copia', restore:'📂 Restaurar',
+        restored:'Borrador anterior restaurado ↩️', cleared:'Nuevo informe iniciado ✅', backupDone:'Copia descargada ✅', restoreDone:'Copia restaurada ✅',
+        badBackup:'Archivo no válido — usa un JSON de SafeDeposit', confirmRestore:'Los datos actuales se reemplazarán por esta copia. ¿Continuar?',
+        full:'Espacio lleno — exporta el PDF y toca «Nuevo informe»', confirmNew:'Se borrarán todos los datos definitivamente. ¿Continuar?',
+        lAddr:'Dirección / unidad del inmueble', pAddr:'ej.: Apto 4B, Calle Mayor 120...', lTen:'Nombre del inquilino', pTen:'Tu nombre completo', lLand:'Propietario (opcional)', pLand:'Nombre del propietario',
+        s2:'2. Añadir foto o nota', lRoom:'Habitación / zona', lCond:'Estado', lPhoto:'Foto de constatación', camTap:'📷 Hacer foto', galTap:'🖼️ Subir desde la galería',
+        rmPhoto:'Eliminar foto', lNote:'Descripción / notas', pNote:'ej.: Rayón en la puerta del armario antes de la entrada...',
+        bAdd:'➕ Añadir al informe', s3:'3. Elementos documentados', empty:'Aún no hay elementos. ¡Empieza por la primera habitación!',
+        s4:'4. Firma del inquilino', bClr:'Borrar', sHint:'Firma con el dedo dentro del recuadro', bPdf:'📄 Guardar / Imprimir informe (PDF)', del:'Eliminar 🗑️', cDel:'¿Eliminar este elemento?',
+        needIn:'Añade primero una foto o una nota.', needIt:'Añade al menos un elemento primero.', toast:'✅ Añadido al informe', none:'No especificado', tot:'Total', iss:'Defectos',
+        disc:'Generado localmente con SafeDeposit para documentar el estado del inmueble en la mudanza.',
+        rooms:{ living:'🛋️ Salón / sala de estar', kitchen:'🍳 Cocina', bedroom:'🛏️ Dormitorio', bathroom:'🚿 Baño', entrance:'🚪 Entrada / pasillo', balcony:'🌇 Balcón / terraza', appliances:'🔌 Electrodomésticos y aire', meters:'⚡ Medidores', other:'📌 Otro' },
+        conds:{ scratch:'Rayón leve', damaged:'Dañado / roto', dirty:'Sucio / mancha', missing:'Faltante', ok:'Buen estado' }
       }
     };
 
@@ -293,10 +316,16 @@
       setTimeout(() => el.classList.remove('show'), 2400);
     }
 
+    function setLang(v) {
+      lang = dict[v] ? v : 'ar';
+      applyLang();
+      saveSoon();
+    }
+
     function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggle').textContent = t('lBtn');
+      document.getElementById('langSelect').value = lang;
       document.querySelectorAll('[data-i18n]').forEach(e => { const v = t(e.dataset.i18n); if (v) e.textContent = v; });
       document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
       const sr = document.getElementById('selRoom'), sc = document.getElementById('selCond');
@@ -307,13 +336,7 @@
       render();
     }
 
-    function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); }
-
-    // ===== Draft & Backup =====
-    function saveSoon() {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(saveDraft, 400);
-    }
+    function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400); }
 
     function sigIsDrawn() {
       const cv = document.getElementById('sigCanvas');
@@ -324,18 +347,16 @@
 
     function buildDraft() {
       const cv = document.getElementById('sigCanvas');
-      const hasSig = sigIsDrawn();
+      const drawn = sigIsDrawn();
       return {
-        app: 'safedeposit', version: 1,
-        lang,
+        app:'safedeposit', version:1, lang,
         addr: val('inpAddr'), ten: val('inpTen'), land: val('inpLand'), note: val('inpNote'),
-        items, photoData,
-        sig: hasSig ? cv.toDataURL('image/png') : null
+        items, photoData, sig: drawn ? cv.toDataURL('image/png') : null
       };
     }
 
     function applyDraftObject(d) {
-      lang = (d.lang && dict[d.lang]) ? d.lang : 'ar';
+      lang = dict[d.lang] ? d.lang : 'ar';
       items = Array.isArray(d.items) ? d.items : [];
       photoData = d.photoData || null;
       applyLang();
@@ -343,31 +364,20 @@
       document.getElementById('inpTen').value = d.ten || '';
       document.getElementById('inpLand').value = d.land || '';
       document.getElementById('inpNote').value = d.note || '';
-      if (photoData) {
-        document.getElementById('prevImg').src = photoData;
-        document.getElementById('prevWrap').style.display = 'block';
-      } else {
-        document.getElementById('prevWrap').style.display = 'none';
-      }
+      if (photoData) { document.getElementById('prevImg').src = photoData; document.getElementById('prevWrap').style.display = 'block'; }
+      else { document.getElementById('prevWrap').style.display = 'none'; }
       clearSig();
       if (d.sig) {
         const img = new Image();
-        img.onload = function() {
-          const cv = document.getElementById('sigCanvas');
-          const cx = cv.getContext('2d');
-          cx.drawImage(img, 0, 0, cv.width, cv.height);
-        };
+        img.onload = function() { const cv = document.getElementById('sigCanvas'); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); };
         img.src = d.sig;
       }
       saveDraft();
     }
 
     function saveDraft() {
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(buildDraft()));
-      } catch (e) {
-        toast(t('full'));
-      }
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(buildDraft())); }
+      catch (e) { toast(t('full')); }
     }
 
     function restoreDraft() {
@@ -377,9 +387,7 @@
         const d = JSON.parse(raw);
         applyDraftObject(d);
         if ((d.items && d.items.length) || d.addr) toast(t('restored'));
-      } catch (e) {
-        localStorage.removeItem(DRAFT_KEY);
-      }
+      } catch (e) { localStorage.removeItem(DRAFT_KEY); }
     }
 
     function exportBackup() {
@@ -404,17 +412,12 @@
           if (!confirm(t('confirmRestore'))) return;
           applyDraftObject(d);
           toast(t('restoreDone'));
-        } catch (e) {
-          alert(t('badBackup'));
-        }
+        } catch (e) { alert(t('badBackup')); }
       };
       r.readAsText(file);
     }
 
-    document.getElementById('backupInput').addEventListener('change', e => {
-      importBackup(e.target.files[0]);
-      e.target.value = '';
-    });
+    document.getElementById('backupInput').addEventListener('change', e => { importBackup(e.target.files[0]); e.target.value = ''; });
 
     function newReport() {
       if (!confirm(t('confirmNew'))) return;
@@ -424,13 +427,9 @@
       document.getElementById('inpLand').value = '';
       document.getElementById('inpNote').value = '';
       items = []; photoData = null;
-      clearPhoto();
-      clearSig();
-      render();
-      toast(t('cleared'));
+      clearPhoto(); clearSig(); render(); toast(t('cleared'));
     }
 
-    // ===== Photos =====
     function receivePhoto(file) {
       if (!file) return;
       const r = new FileReader();
@@ -461,19 +460,12 @@
       document.getElementById('prevWrap').style.display = 'none';
     }
 
-    // ===== Items =====
     function addItem() {
       const note = document.getElementById('inpNote').value.trim();
       if (!photoData && !note) return alert(t('needIn'));
-      items.push({
-        id: Date.now() + Math.floor(Math.random() * 999),
-        room: document.getElementById('selRoom').value,
-        cond: document.getElementById('selCond').value,
-        note, photo: photoData, time: now()
-      });
+      items.push({ id: Date.now() + Math.floor(Math.random() * 999), room: document.getElementById('selRoom').value, cond: document.getElementById('selCond').value, note, photo: photoData, time: now() });
       document.getElementById('inpNote').value = '';
-      clearPhoto(); render(); toast(t('toast'));
-      saveSoon();
+      clearPhoto(); render(); toast(t('toast')); saveSoon();
     }
 
     function delItem(id) {
@@ -487,20 +479,13 @@
       if (!items.length) { el.innerHTML = `<div class="empty">${esc(t('empty'))}</div>`; return; }
       el.innerHTML = items.map((x,i) => `
         <div class="item">
-          <div class="itop">
-            <span class="iroom">#${i+1} ${esc(t('rooms')[x.room])}</span>
-            <span class="tag tag-${x.cond}">${esc(t('conds')[x.cond])}</span>
-          </div>
+          <div class="itop"><span class="iroom">#${i+1} ${esc(t('rooms')[x.room])}</span><span class="tag tag-${x.cond}">${esc(t('conds')[x.cond])}</span></div>
           ${x.photo ? `<img class="iimg" src="${x.photo}" alt="Photo" />` : ''}
           ${x.note ? `<div class="inote">${esc(x.note)}</div>` : ''}
-          <div class="ifoot">
-            <span>🕒 ${esc(x.time)}</span>
-            <button type="button" class="del no-print" onclick="delItem(${x.id})">${esc(t('del'))}</button>
-          </div>
+          <div class="ifoot"><span>🕒 ${esc(x.time)}</span><button type="button" class="del no-print" onclick="delItem(${x.id})">${esc(t('del'))}</button></div>
         </div>`).join('');
     }
 
-    // ===== Signature =====
     const cv = document.getElementById('sigCanvas'), cx = cv.getContext('2d');
     cx.lineWidth = 3; cx.lineCap = 'round'; cx.strokeStyle = '#0f172a';
     let draw = false;
@@ -513,9 +498,7 @@
 
     function openAbout() { document.getElementById('aboutModal').style.display = 'flex'; }
     function closeAbout() { document.getElementById('aboutModal').style.display = 'none'; }
-    document.getElementById('aboutModal').addEventListener('click', function(e) {
-      if (e.target.id === 'aboutModal') closeAbout();
-    });
+    document.getElementById('aboutModal').addEventListener('click', function(e) { if (e.target.id === 'aboutModal') closeAbout(); });
 
     function makePDF() {
       if (!items.length) return alert(t('needIt'));
@@ -531,8 +514,7 @@
         <div><strong>${esc(t('lLand'))}:</strong> ${esc(land)}</div>
         <div><strong>${esc(t('tot'))}:</strong> ${items.length} | <strong>${esc(t('iss'))}:</strong> ${iss}</div>`;
       const sw = document.getElementById('pSigW');
-      if (sigIsDrawn()) { document.getElementById('pSigI').src = cv.toDataURL('image/png'); sw.style.display = 'block'; }
-      else { sw.style.display = 'none'; }
+      if (sigIsDrawn()) { document.getElementById('pSigI').src = cv.toDataURL('image/png'); sw.style.display = 'block'; } else { sw.style.display = 'none'; }
       window.print();
     }
 
